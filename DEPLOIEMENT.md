@@ -5,6 +5,17 @@ Ce fichier garde la trace des déploiements OTA effectués via Expo Application 
 > [!NOTE]
 > L'application actuellement installée sur le téléphone de test est configurée pour écouter la branche **`preview`**. Toutes les mises à jour de test doivent donc être déployées sur cette branche.
 
+## 11 Novembre 2026
+
+### 🚀 Fix Overlay Clignotement TitleModal & TagFilterBar
+- **Branche cible :** `preview` (commande: `eas update --branch preview`)
+- **Message :** `Fix overlay clignotement TitleModal et TagFilterBar`
+- **Commit :** `21cfab7`
+- **Update Group ID :** `adce439d-bd1d-433a-988f-e714a8adddd1`
+- **Lien du dashboard :** [Update adce439d](https://expo.dev/accounts/tianyr/projects/KeepYourSeed/updates/adce439d-bd1d-433a-988f-e714a8adddd1)
+- **Modifications principales :**
+  - **Correction du clignotement du fond sombre (`TitleModal.jsx`) :** Sortie de `<View style={styles.overlayBackground} />` hors du `KeyboardAvoidingView` directement à la racine de la `Modal` pour garantir un voile sombre opaque couvrant 100% de l'écran lors du repli du clavier sur Android.
+
 ## 6 Novembre 2026
 
 ### 📦 Build Production Google Play Store AAB v6 (Fix Écran Blanc & Adaptive Icon)
