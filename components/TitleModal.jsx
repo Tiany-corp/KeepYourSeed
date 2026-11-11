@@ -255,11 +255,11 @@ export default function TitleModal({
             statusBarTranslucent
             onRequestClose={handleCancel}
         >
+            <View style={styles.overlayBackground} />
             <KeyboardAvoidingView
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={styles.keyboardAvoidingView}
             >
-                <View style={styles.overlayBackground} />
                 <ScrollView
                     contentContainerStyle={styles.scrollContent}
                     style={styles.scrollView}
