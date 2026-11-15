@@ -16,16 +16,21 @@ Notifications.setNotificationHandler({
 });
 
 const INSPIRING_MESSAGES = [
-  "Qu'est-ce qui t'a fait sourire aujourd'hui ?",
-  "Quel souvenir aimerais-tu retenir de ce jour ?",
-  "As-tu une gratitude particulière aujourd'hui ?",
-  "Quel enseignement as-tu tiré de cette journée ?",
-  "Quel a été ton moment préféré de la journée ?",
-  "Prends une seconde pour toi : comment te sens-tu ce soir ?",
+  "As-tu un sujet de gratitude particulier aujourd'hui ?",
+  "Quel est ton sujet de reconnaissance du jour ?",
+  "Quel enseignement t'as donné Jésus aujourd'hui ?",
   "Une victoire à célébrer aujourd'hui, même petite ?",
-  "Qu'as-tu appris de nouveau aujourd'hui ?",
+  "Pour qui aimerais tu prier aujourd'hui ?",
+  "Quelle méditation veux tu garder pour aujourd'hui ?",
+  "Pour qui a tu à coeur de prier en ce moment ? ",
+  "Comment vas ton coeur ? Enregistre ton témoignage pour plus tard.",
+  "Quel encouragement veux tu garder pour ton coeur ?",
+  "Sur quoi aimerais tu méditer ce soir ? Garde la pensée pour ta journée.",
+  "Prie pour lui !",
+  "Quel fruit veux tu manifester aujourd'hui ? Garde la pensée pour ta journée.",
+  "Un encouragement du week-end ? Garde le pour ton coeur.",
   "Y a-t-il quelqu'un que tu aimerais remercier aujourd'hui ?",
-  "Transparence... Dit moi à quoi tu penses ?"
+  "Quelle pensée tu veux garder pour cette journée ?",
 ];
 
 export function usePushNotifications(session) {
@@ -220,45 +225,45 @@ export function usePushNotifications(session) {
 }
 
 export async function scheduleTimeCapsuleNotification(title, deliverDate, recordingId) {
-    if (!deliverDate) return false;
+  if (!deliverDate) return false;
 
-    const targetDate = new Date(deliverDate);
-    if (targetDate <= new Date()) return false;
+  const targetDate = new Date(deliverDate);
+  if (targetDate <= new Date()) return false;
 
-    try {
-      if (Platform.OS === 'android') {
-        await Notifications.setNotificationChannelAsync('default', {
-          name: 'Rappels & Messages',
-          importance: Notifications.AndroidImportance.MAX,
-          vibrationPattern: [0, 250, 250, 250],
-          lightColor: '#FF231F7C',
-          sound: 'default',
-        });
-      }
-
-      const { status } = await Notifications.getPermissionsAsync();
-      if (status !== 'granted') {
-        const { status: newStatus } = await Notifications.requestPermissionsAsync();
-        if (newStatus !== 'granted') return false;
-      }
-
-      await Notifications.scheduleNotificationAsync({
-        content: {
-          title: "🚀 Capsule Temporelle",
-          body: `Ton message "${title}" est prêt à être écouté !`,
-          data: { type: 'time_capsule', id: recordingId },
-          channelId: 'default',
-          priority: Notifications.AndroidNotificationPriority.MAX,
-        },
-        trigger: {
-          type: Notifications.SchedulableTriggerInputTypes.DATE,
-          date: targetDate,
-        },
+  try {
+    if (Platform.OS === 'android') {
+      await Notifications.setNotificationChannelAsync('default', {
+        name: 'Rappels & Messages',
+        importance: Notifications.AndroidImportance.MAX,
+        vibrationPattern: [0, 250, 250, 250],
+        lightColor: '#FF231F7C',
+        sound: 'default',
       });
-      console.log(`Notification capsule programmée pour le ${targetDate.toLocaleString()}`);
-      return true;
-    } catch (e) {
-      console.error("Erreur lors de la programmation de la capsule:", e);
-      return false;
     }
+
+    const { status } = await Notifications.getPermissionsAsync();
+    if (status !== 'granted') {
+      const { status: newStatus } = await Notifications.requestPermissionsAsync();
+      if (newStatus !== 'granted') return false;
+    }
+
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: "🚀 Capsule Temporelle",
+        body: `Ton message "${title}" est prêt à être écouté !`,
+        data: { type: 'time_capsule', id: recordingId },
+        channelId: 'default',
+        priority: Notifications.AndroidNotificationPriority.MAX,
+      },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date: targetDate,
+      },
+    });
+    console.log(`Notification capsule programmée pour le ${targetDate.toLocaleString()}`);
+    return true;
+  } catch (e) {
+    console.error("Erreur lors de la programmation de la capsule:", e);
+    return false;
+  }
 }
