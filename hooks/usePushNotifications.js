@@ -24,13 +24,14 @@ const INSPIRING_MESSAGES = [
   "Quelle méditation veux tu garder pour aujourd'hui ?",
   "Pour qui a tu à coeur de prier en ce moment ? ",
   "Comment vas ton coeur ? Enregistre ton témoignage pour plus tard.",
-  "Quel encouragement veux tu garder pour ton coeur ?",
+  "Quel encouragement du moment veux tu garder pour ton coeur ?",
   "Sur quoi aimerais tu méditer ce soir ? Garde la pensée pour ta journée.",
   "Prie pour lui !",
   "Quel fruit veux tu manifester aujourd'hui ? Garde la pensée pour ta journée.",
   "Un encouragement du week-end ? Garde le pour ton coeur.",
   "Y a-t-il quelqu'un que tu aimerais remercier aujourd'hui ?",
   "Quelle pensée tu veux garder pour cette journée ?",
+  "Quel verset t'as touché récemment ?",
 ];
 
 export function usePushNotifications(session) {

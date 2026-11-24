@@ -5,6 +5,21 @@ Ce fichier garde la trace des déploiements OTA effectués via Expo Application 
 > [!NOTE]
 > L'application actuellement installée sur le téléphone de test est configurée pour écouter la branche **`preview`**. Toutes les mises à jour de test doivent donc être déployées sur cette branche.
 
+## 15 Novembre 2026
+
+### 🚀 Déploiement Production OTA (Gestion Étiquettes, Fix Modale & Notifications)
+- **Branche cible :** `production` (commande: `eas update --branch production`)
+- **Message :** `Production: Gestion etiquettes, fix modale et notifications`
+- **Commit :** `6995080`
+- **Update Group ID :** `04909be2-f1c6-4611-9648-29bb97d226ba`
+- **Android Update ID :** `01a1dfe4-0d5b-75e4-8799-83b019005a2a`
+- **iOS Update ID :** `01a1dfe4-0d5b-794f-b489-e32c47ff970e`
+- **Lien du dashboard :** [Update 04909be2](https://expo.dev/accounts/tianyr/projects/KeepYourSeed/updates/04909be2-f1c6-4611-9648-29bb97d226ba)
+- **Modifications principales en Production :**
+  - **Gestion des étiquettes (`TagFilterBar.jsx`) :** Déploiement du bouton « Gérer », création, édition et suppression de thèmes personnalisés.
+  - **Correction du fond sombre (`TitleModal.jsx`) :** Élimination du clignotement / flash d'arrière-plan lors du repli du clavier sur Android.
+  - **Messages de notification (`usePushNotifications.js`) :** Enrichissement des rappels et messages inspirants quotidiens.
+
 ## 11 Novembre 2026
 
 ### 🚀 Fix Overlay Clignotement TitleModal & TagFilterBar
