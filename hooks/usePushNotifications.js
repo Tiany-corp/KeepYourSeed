@@ -7,13 +7,27 @@ import { supabase } from '../services/supabase';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Comportement par défaut des notifications quand l'application est ouverte
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
+// Notifications.setNotificationHandler({ // => Le téléphone ouvre sa fonction pour recevoir des info sur comment il va configurer ses notifications dans le téléphone
+//   handleNotification: async () => ({  // => handleNotification recoit les infos de configuration à n'importe quel moment (async) : il peut changer à n'importe quel moment et envoie ses valeurs à setNotifications
+//     shouldShowAlert: true, // => Ca c'est les variables en entrée de de handle notification => handleNotification recoit des infos vrai ou faux et exécute des instruction à partir de ces info de départ puis envoie le return
+//     shouldPlaySound: true,
+//     shouldSetBadge: false,
+//   }), // => Cette fonction handleNotification () renvoie un vrai ou faux => setNotification recoit ce vrai ou faux et l'envoie dans sa fonction puis renvoie un vrai ou faux 
+// });
+
+// Comportement par défaut (en haut du code). L'appli envoie au telephone des notifications, la avec ces fonctions, on vas configurer comment les notifications vont agir sur le téléphone en fonction des infos recu dans handleNotification
+Notifications.setNotificationHandler({ // J'appelle via cette ligne une fonction d'expo qui recoit en entrée les infos de la notification
+  handleNotification: async () => ({ // => handleNotification = fonction qui défini quoi faire quand on va attraper la notification qui arrive => cette fonction est executé à chaque fois qu'une notif arrive (c'est pas écris la variable d'entrée mais c'est un comportement par défaut de la fonction : handleNotification recoit en entrée la variable notification de l'appli dans lequel il est.) / async = j'ai le droit d'executer des fonctions qui prennent du temps avant d'envoyer ma réponse =
+    shouldPlaySound: true, // => ca c'est le return qu'on envoie au système d'Expo au moment ou la notif arrive => donc la fonction est exécuté à chaque notif ??? mais pas setnotificationhandleR ?? => Oui 
     shouldShowAlert: true,
-    shouldPlaySound: true,
     shouldSetBadge: false,
-  }),
-});
+  }) // => Il fournis la décision finale pour setNotificationHandler => ca veut dire qu'il renvoie un vrai ou faux ou il renvoie une variable ? => il renvoie les 3 infos à qui si c'est pas a setnotification ? a expo ? par quel moyen ? ca veut dire quoi a expo enfaite ca va ou ? => Il renvoie a expo par le biais de handleNotification les règles du jeu.
+
+  // J'arrive pas a 
+})
+
+// Moi je pensais que la fonction gérais les paramétrage de l'utilisateurs (en mode la fonction recoit les changements de paramètre de l'utilisateur) alors que enfaite elle impose un comportement par défaut ici, en envoyant toujours les mêmes infos à expo à chaque fois qu'il recoit une notif. => expo c'est quoi enfaite ? une bibliothèque de fonction prédéfini qui intéragis avec le téléphone ? => Oui en gros c'est des fonctions qui traduise le code javascript simple (ex : classe "Notification.SetNotification") en code interprétable par soit les Iphones soit les Androids
+// La fonction du dessus écris les règles du jeux pour chaque notif par défaut. 
 
 const INSPIRING_MESSAGES = [
   "As-tu un sujet de gratitude particulier aujourd'hui ?",
