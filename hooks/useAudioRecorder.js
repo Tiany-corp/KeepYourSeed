@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { useAudioRecorder as useExpoAudioRecorder, AudioModule, RecordingPresets } from 'expo-audio';
 import { Platform } from 'react-native';
 import { saveAudioBlobWeb } from '../services/storage';
+import { configureAudioSession } from '../utils/audioHelper';
 
 /**
  * Hook d'enregistrement audio utilisant la nouvelle librairie expo-audio (SDK 54+).
@@ -47,6 +48,9 @@ export default function useAudioRecorder() {
                 return;
             }
 
+            // Requis sur iOS : bascule AVAudioSession en mode enregistrement avant prepareToRecordAsync
+            await configureAudioSession({ allowsRecording: true });
+
             // Lancement via expo-audio (API: prepareToRecordAsync() puis .record())
             await recorder.prepareToRecordAsync();
             recorder.record();
@@ -55,6 +59,8 @@ export default function useAudioRecorder() {
             setDuration(0);
         } catch (error) {
             console.error('Erreur expo-audio start:', error);
+            configureAudioSession({ allowsRecording: false }).catch(() => {});
+            alert(`Impossible de démarrer l'enregistrement : ${error?.message || 'Erreur audio'}`);
         }
     }, [recorder]);
 
@@ -105,6 +111,9 @@ export default function useAudioRecorder() {
             console.error('Erreur expo-audio stop:', error);
             setIsRecording(false);
             return null;
+        } finally {
+            // Restaure la session iOS en mode lecture pour éviter que le son sorte par l'écouteur d'appel
+            configureAudioSession({ allowsRecording: false }).catch(() => {});
         }
     }, [recorder, duration]);
 

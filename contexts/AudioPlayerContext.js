@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useRef, useCallback, useEffect, useMemo } from 'react';
-import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
+import { createAudioPlayer } from 'expo-audio';
 import { getAudioSource, waterTree } from '../services/storage';
+import { configureAudioSession } from '../utils/audioHelper';
 
 // --- Contexte global du lecteur audio ---
 const AudioPlayerContext = createContext(null);
@@ -54,11 +55,7 @@ export function AudioPlayerProvider({ children }) {
 
     // Configuration de la lecture audio en arrière-plan (Android & iOS)
     useEffect(() => {
-        setAudioModeAsync({
-            playsInSilentMode: true,
-            shouldPlayInBackground: true,
-            interruptionMode: 'doNotMix',
-        }).catch(err => {
+        configureAudioSession({ allowsRecording: false }).catch(err => {
             console.warn('Erreur configuration setAudioModeAsync:', err);
         });
     }, []);
@@ -122,6 +119,7 @@ export function AudioPlayerProvider({ children }) {
         waterTree(recording);
 
         if (currentTrack?.id === recording.id) {
+            await configureAudioSession({ allowsRecording: false }).catch(() => {});
             player.play();
             try {
                 if (typeof player.setActiveForLockScreen === 'function') {
@@ -145,6 +143,7 @@ export function AudioPlayerProvider({ children }) {
             }
             
             // ZAPPING INSTANTANÉ
+            await configureAudioSession({ allowsRecording: false }).catch(() => {});
             player.replace(source);
             player.play();
             try {
@@ -184,6 +183,7 @@ export function AudioPlayerProvider({ children }) {
             if ((positionRef.current >= durationRef.current && durationRef.current > 0) || positionRef.current === 0) {
                 player.seekTo(0);
             }
+            await configureAudioSession({ allowsRecording: false }).catch(() => {});
             player.play();
         }
     }, [currentTrack, player, play, pause]);

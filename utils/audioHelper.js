@@ -1,6 +1,22 @@
 import { Platform } from 'react-native';
+import { setAudioModeAsync } from 'expo-audio';
 import { getAudioBlobUrlWeb } from '../services/storage';
 import * as FileSystem from 'expo-file-system/legacy';
+
+/**
+ * Configures the native audio session (AVAudioSession on iOS) for playback or recording.
+ *
+ * @param {object} [options]
+ * @param {boolean} [options.allowsRecording=false] - Enables microphone capture on iOS; keep false for speaker playback.
+ */
+export const configureAudioSession = async ({ allowsRecording = false } = {}) => {
+    await setAudioModeAsync({
+        allowsRecording,
+        playsInSilentMode: true,
+        shouldPlayInBackground: true,
+        interruptionMode: 'doNotMix',
+    });
+};
 
 /**
  * Prepares an audio file for upload to a backend (e.g., Supabase).
