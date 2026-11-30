@@ -5,6 +5,20 @@ Ce fichier garde la trace des déploiements OTA effectués via Expo Application 
 > [!NOTE]
 > L'application actuellement installée sur le téléphone de test est configurée pour écouter la branche **`preview`**. Toutes les mises à jour de test doivent donc être déployées sur cette branche.
 
+## 28 Novembre 2026
+
+### 🚀 Déploiement Production OTA iOS (Fix Enregistrement Audio iOS)
+- **Branche cible :** `production` (commande: `eas update --branch production --platform ios --message "Fix enregistrement audio iOS"`)
+- **Plateforme :** `ios` (Runtime Version : `1.0.0`)
+- **Message :** `Fix enregistrement audio iOS`
+- **Commit :** `27db271`
+- **Update Group ID :** `f65fd04f-63c4-4704-9059-d874077268ad`
+- **Lien du dashboard :** [Update f65fd04f](https://expo.dev/accounts/tianyr/projects/KeepYourSeed/updates/f65fd04f-63c4-4704-9059-d874077268ad)
+- **Modifications principales :**
+  - **Helper session audio (`utils/audioHelper.js`) :** Ajout de `configureAudioSession({ allowsRecording })` autour de `setAudioModeAsync` pour piloter la catégorie `AVAudioSession` sur iOS.
+  - **Enregistrement audio (`hooks/useAudioRecorder.js`) :** Activation de `allowsRecording: true` avant `prepareToRecordAsync()` et `record()`, restauration à `false` dans le `finally` de `stopRecording()` et affichage d'une alerte en cas d'échec.
+  - **Lecteur audio (`contexts/AudioPlayerContext.js`) :** Appel de `configureAudioSession({ allowsRecording: false })` au montage et avant `player.play()` dans `play()` et `toggle()` pour restaurer la sortie sur le haut-parleur principal.
+
 ## 15 Novembre 2026
 
 ### 🚀 Déploiement Production OTA (Gestion Étiquettes, Fix Modale & Notifications)
