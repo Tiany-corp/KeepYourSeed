@@ -16,9 +16,9 @@ export default function TermsScreen({ onBack }) {
 
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
                 <View style={styles.introSection}>
-                    <Logo size={80} style={styles.logo} />
-                    <Text style={styles.appName}>KeepYourSeed</Text>
-                    <Text style={styles.version}>Version Bêta 1.2</Text>
+                    <Logo size={60} style={styles.logo} variant="brand" />
+                    <Text style={styles.appName}>Keep Your Seeds</Text>
+                    <Text style={styles.version}>Version 1.0</Text>
                 </View>
 
                 <View style={styles.card}>
@@ -27,7 +27,7 @@ export default function TermsScreen({ onBack }) {
                         <Text style={styles.sectionTitle}>1. Objet du Service</Text>
                     </View>
                     <Text style={styles.text}>
-                        KeepYourSeed est une plateforme de "capsules temporelles" audio. Elle vous permet d'enregistrer des pensées pour votre "futur vous" ou pour vos proches, avec une livraison différée.
+                        Keep Your Seeds est une plateforme de sauvegarde de pensées sous forme d'audios appelé "Seeds". Ces Seeds ont pour vocation d'être vivantes : elles se développe en toi au fil des réécoutes et des ajouts de nouvelles pensées liés.
                     </Text>
                 </View>
 
@@ -37,7 +37,7 @@ export default function TermsScreen({ onBack }) {
                         <Text style={styles.sectionTitle}>2. Confidentialité & Données</Text>
                     </View>
                     <Text style={styles.text}>
-                        Vos audios sont privés. Grâce au Row Level Security (RLS) de Supabase, seul le propriétaire d'un compte peut accéder à ses propres enregistrements. Nous ne vendons jamais vos données.
+                        Vos audios sont privés. Seul le propriétaire d'un compte peut accéder à ses propres enregistrements. Nous ne vendons ou consultons jamais vos données.
                     </Text>
                 </View>
 
@@ -47,7 +47,7 @@ export default function TermsScreen({ onBack }) {
                         <Text style={styles.sectionTitle}>3. Stockage & Quota</Text>
                     </View>
                     <Text style={styles.text}>
-                        Pendant la phase Bêta, chaque utilisateur bénéficie d'un quota de <Text style={styles.bold}>30 Mo</Text> de stockage Cloud gratuit. Au-delà, les nouveaux enregistrements seront stockés exclusivement en local sur votre appareil.
+                        Avec la création de compte, chaque utilisateur bénéficie d'un quota de <Text style={styles.bold}>30 Mo</Text> de stockage Cloud gratuit. Au-delà, les nouveaux enregistrements seront stockés exclusivement en local sur votre appareil.
                     </Text>
                 </View>
 
@@ -57,13 +57,13 @@ export default function TermsScreen({ onBack }) {
                         <Text style={styles.sectionTitle}>4. Suppression des comptes</Text>
                     </View>
                     <Text style={styles.text}>
-                        Vous restez maître de vos données. À tout moment, vous pouvez supprimer vos enregistrements depuis l'Historique ou vider votre cache local depuis les Paramètres.
+                        Vous restez maître de vos données. À tout moment, vous pouvez supprimer vos enregistrements locaux. La suppression du compte engendre la suppression définitive de vos audios sur le Cloud.
                     </Text>
                 </View>
 
                 <View style={styles.footer}>
                     <Text style={styles.footerText}>
-                        En utilisant KeepYourSeed, vous acceptez ces conditions et vous vous engagez à utiliser le service de manière respectueuse.
+                        En utilisant Keep Your Seeds, vous acceptez ces conditions et vous vous engagez à utiliser le service de manière respectueuse.
                     </Text>
                     <TouchableOpacity style={styles.acceptButton} onPress={onBack}>
                         <Text style={styles.acceptButtonText}>J'ai compris</Text>
@@ -84,6 +84,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'space-between',
         paddingHorizontal: 20,
+        paddingTop: 50,
         paddingVertical: 15,
         borderBottomWidth: 1,
         borderBottomColor: '#E8D5BF',
@@ -104,6 +105,8 @@ const styles = StyleSheet.create({
     introSection: {
         alignItems: 'center',
         marginBottom: 30,
+
+
     },
     logo: {
         marginBottom: 10,
