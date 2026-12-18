@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Alert, View, Text, TextInput, TouchableOpacity, ActivityIndicator, StyleSheet, ScrollView } from 'react-native';
 import { supabase } from '../services/supabase';
 import { signInWithGoogle } from '../services/googleAuth';
+import { signInWithApple } from '../services/appleAuth';
+import AppleSignInButton from '../components/AppleSignInButton';
 import Logo from '../components/Logo';
 import GuestModeBanner from '../components/GuestModeBanner';
 import { Eye, EyeOff } from 'lucide-react-native';
@@ -11,7 +13,9 @@ export default function LoginScreen({ onSwitchToSignUp, onGoBack }) {
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
     const [googleLoading, setGoogleLoading] = useState(false);
+    const [appleLoading, setAppleLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
+    const isBusy = loading || googleLoading || appleLoading;
 
     async function signInWithEmail() {
         setLoading(true);
@@ -50,6 +54,18 @@ export default function LoginScreen({ onSwitchToSignUp, onGoBack }) {
             Alert.alert('Erreur', error.message);
         } finally {
             setGoogleLoading(false);
+        }
+    }
+
+    async function handleAppleSignIn() {
+        setAppleLoading(true);
+        try {
+            const result = await signInWithApple();
+            if (!result.cancelled && onGoBack) onGoBack();
+        } catch (error) {
+            Alert.alert('Erreur', error.message || 'Impossible de se connecter avec Apple.');
+        } finally {
+            setAppleLoading(false);
         }
     }
 
@@ -101,7 +117,7 @@ export default function LoginScreen({ onSwitchToSignUp, onGoBack }) {
                         <Text style={styles.secondaryText}>Pas encore de compte ?</Text>
                         <TouchableOpacity
                             onPress={onSwitchToSignUp}
-                            disabled={loading || googleLoading}
+                            disabled={isBusy}
                         >
                             <Text style={styles.secondaryLinkText}>Inscris-toi !</Text>
                         </TouchableOpacity>
@@ -111,7 +127,7 @@ export default function LoginScreen({ onSwitchToSignUp, onGoBack }) {
                         <TouchableOpacity
                             style={styles.primaryButton}
                             onPress={signInWithEmail}
-                            disabled={loading || googleLoading}
+                            disabled={isBusy}
                         >
                             {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>Se connecter</Text>}
                         </TouchableOpacity>
@@ -124,12 +140,17 @@ export default function LoginScreen({ onSwitchToSignUp, onGoBack }) {
                         <View style={styles.separatorLine} />
                     </View>
 
-                    {/* Google Button */}
+                    {/* Apple Button (iOS uniquement) */}
+                <View style={styles.inputContainer}>
+                    <AppleSignInButton onPress={handleAppleSignIn} disabled={isBusy} />
+                </View>
+
+                {/* Google Button */}
                     <View style={styles.inputContainer}>
                         <TouchableOpacity
                             style={styles.googleButton}
                             onPress={handleGoogleSignIn}
-                            disabled={loading || googleLoading}
+                            disabled={isBusy}
                         >
                             {googleLoading ? (
                                 <ActivityIndicator color="#292524" />

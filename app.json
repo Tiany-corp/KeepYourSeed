@@ -24,6 +24,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.tianyr.KeepYourSeed",
+      "usesAppleSignIn": true,
       "infoPlist": {
         "NSMicrophoneUsageDescription": "KeepYourSeed a besoin d'accéder au micro pour enregistrer vos pensées vocales.",
         "ITSAppUsesNonExemptEncryption": false
@@ -81,6 +82,7 @@
       "expo-web-browser",
       "expo-updates",
       "expo-asset",
+      "expo-apple-authentication",
       "@react-native-community/datetimepicker"
     ],
     "extra": {

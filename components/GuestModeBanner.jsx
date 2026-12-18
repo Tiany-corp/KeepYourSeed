@@ -20,7 +20,7 @@ export default function GuestModeBanner({ onPress, disabled = false }) {
                 <ArrowRight size={16} color="#78350F" strokeWidth={2} />
             </View>
             <Text style={styles.guestBannerSubtext}>
-                Mode 100% local : Tout reste sur ton téléphone, sans option de sauvegarde en ligne.
+                Mode 100% local : Tes audios et étiquettes personnalisées resteront sur ton téléphone, sans option de sauvegarde sur ton compte.
             </Text>
         </TouchableOpacity>
     );

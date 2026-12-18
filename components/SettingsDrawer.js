@@ -325,7 +325,7 @@ export default function SettingsDrawer({ visible, onClose, session, onDataCleare
                             <Text style={styles.avatarText}>?</Text>
                         </View>
                         <Text style={styles.notConnectedText}>
-                            Connecte-toi pour sauvegarder{'\n'}tes pensées dans le cloud
+                            Connecte-toi pour sauvegarder{'\n'}tes pensées sur ton compte.
                         </Text>
                     </View>
                 )}

@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Alert, View, Text, TextInput, TouchableOpacity, ActivityIndicator, StyleSheet, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import { supabase } from '../services/supabase';
 import { signInWithGoogle } from '../services/googleAuth';
+import { signInWithApple } from '../services/appleAuth';
+import AppleSignInButton from '../components/AppleSignInButton';
 import Logo from '../components/Logo';
 import GuestModeBanner from '../components/GuestModeBanner';
 import { Check, Eye, EyeOff } from 'lucide-react-native';
@@ -12,9 +14,11 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
     const [confirmPassword, setConfirmPassword] = useState('');
     const [loading, setLoading] = useState(false);
     const [googleLoading, setGoogleLoading] = useState(false);
+    const [appleLoading, setAppleLoading] = useState(false);
     const [acceptedTerms, setAcceptedTerms] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const isBusy = loading || googleLoading || appleLoading;
 
     async function signUpWithEmail() {
         if (!acceptedTerms) {
@@ -64,6 +68,22 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
             Alert.alert('Erreur', error.message);
         } finally {
             setGoogleLoading(false);
+        }
+    }
+
+    async function handleAppleSignIn() {
+        if (!acceptedTerms) {
+            Alert.alert('Conditions requises', "Veuillez accepter les conditions d'utilisation et la politique de confidentialité.");
+            return;
+        }
+        setAppleLoading(true);
+        try {
+            const result = await signInWithApple();
+            if (!result.cancelled && onGoBack) onGoBack();
+        } catch (error) {
+            Alert.alert('Erreur', error.message || 'Impossible de se connecter avec Apple.');
+        } finally {
+            setAppleLoading(false);
         }
     }
 
@@ -131,7 +151,7 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                         <Text style={styles.secondaryText}>Déjà un compte ?</Text>
                         <TouchableOpacity
                             onPress={onSwitchToLogin}
-                            disabled={loading || googleLoading}
+                            disabled={isBusy}
                         >
                             <Text style={styles.secondaryLinkText}>Connecte-toi !</Text>
                         </TouchableOpacity>
@@ -141,7 +161,7 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                         <TouchableOpacity
                             style={[styles.primaryButton, !acceptedTerms && { opacity: 0.5 }]}
                             onPress={signUpWithEmail}
-                            disabled={loading || googleLoading}
+                            disabled={isBusy}
                         >
                             {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>S'inscrire*</Text>}
                         </TouchableOpacity>
@@ -155,10 +175,14 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                     </View>
 
                     <View style={styles.inputContainer}>
+                        <AppleSignInButton onPress={handleAppleSignIn} disabled={isBusy} />
+                    </View>
+
+                    <View style={styles.inputContainer}>
                         <TouchableOpacity
                             style={[styles.googleButton, !acceptedTerms && { opacity: 0.5 }]}
                             onPress={handleGoogleSignIn}
-                            disabled={loading || googleLoading}
+                            disabled={isBusy}
                         >
                             {googleLoading ? (
                                 <ActivityIndicator color="#292524" />
@@ -245,7 +269,7 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         textDecorationLine: 'underline',
     },
-    separator: { flexDirection: 'row', alignItems: 'center', marginVertical: 20 },
+    separator: { flexDirection: 'row', alignItems: 'center', marginVertical: 5 },
     separatorLine: { flex: 1, height: 1, backgroundColor: '#D4A574' },
     separatorText: { marginHorizontal: 12, color: '#78716C', fontSize: 14 },
     googleButton: { padding: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff', borderWidth: 1, borderColor: '#D4A574', elevation: 1 },
