@@ -3,6 +3,7 @@ import { Alert, View, Text, TextInput, TouchableOpacity, ActivityIndicator, Styl
 import { supabase } from '../services/supabase';
 import { signInWithGoogle } from '../services/googleAuth';
 import Logo from '../components/Logo';
+import GuestModeBanner from '../components/GuestModeBanner';
 import { Check, Eye, EyeOff } from 'lucide-react-native';
 
 export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack }) {
@@ -68,10 +69,12 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
 
     return (
         <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-            <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+            <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
                 <View style={styles.card}>
-                    <Logo size={50} style={styles.logo} />
-                    <Text style={styles.title}>Créer un compte</Text>
+                    <View style={styles.headerRow}>
+                        <Text style={styles.title}>S'inscrire</Text>
+                        <Logo size={60} variant="brand" />
+                    </View>
 
                     <View style={styles.inputContainer}>
                         <TextInput
@@ -124,17 +127,32 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                         </View>
                     </View>
 
+                    <View style={styles.switchAuthRow}>
+                        <Text style={styles.secondaryText}>Déjà un compte ?</Text>
+                        <TouchableOpacity
+                            onPress={onSwitchToLogin}
+                            disabled={loading || googleLoading}
+                        >
+                            <Text style={styles.secondaryLinkText}>Connecte-toi !</Text>
+                        </TouchableOpacity>
+                    </View>
+
                     <View style={[styles.inputContainer, styles.mt5]}>
                         <TouchableOpacity
                             style={[styles.primaryButton, !acceptedTerms && { opacity: 0.5 }]}
                             onPress={signUpWithEmail}
                             disabled={loading || googleLoading}
                         >
-                            {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>S'inscrire</Text>}
+                            {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>S'inscrire*</Text>}
                         </TouchableOpacity>
                     </View>
 
-
+                    {/* Separator */}
+                    <View style={styles.separator}>
+                        <View style={styles.separatorLine} />
+                        <Text style={styles.separatorText}>ou</Text>
+                        <View style={styles.separatorLine} />
+                    </View>
 
                     <View style={styles.inputContainer}>
                         <TouchableOpacity
@@ -147,7 +165,7 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                             ) : (
                                 <View style={styles.googleButtonContent}>
                                     <Text style={styles.googleIcon}>G</Text>
-                                    <Text style={styles.googleButtonText}>Continuer avec Google</Text>
+                                    <Text style={styles.googleButtonText}>S'inscrire avec Google*</Text>
                                 </View>
                             )}
                         </TouchableOpacity>
@@ -182,52 +200,51 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                             </Text>
                         </Text>
                     </View>
-
-                    <View style={styles.separator}>
-                        <View style={styles.separatorLine} />
-                        <Text style={styles.separatorText}>ou</Text>
-                        <View style={styles.separatorLine} />
-                    </View>
-
-                    <View style={[styles.inputContainer, styles.mt2]}>
-                        <Text style={styles.secondaryText}>Déjà un compte ?</Text>
-                        <TouchableOpacity
-                            style={styles.secondaryButton}
-                            onPress={onSwitchToLogin}
-                            disabled={loading || googleLoading}
-                        >
-                            <Text style={styles.secondaryButtonText}>Se connecter</Text>
-                        </TouchableOpacity>
-                    </View>
-
-
-
-                    {onGoBack && (
-                        <TouchableOpacity onPress={onGoBack} style={{ marginTop: 16, alignItems: 'center' }}>
-                            <Text style={{ color: '#78716C', fontSize: 14 }}>Continuer sans compte</Text>
-                        </TouchableOpacity>
-                    )}
                 </View>
             </ScrollView>
+
+            {onGoBack && (
+                <GuestModeBanner onPress={onGoBack} disabled={loading || googleLoading} />
+            )}
         </KeyboardAvoidingView>
     );
 }
 
 const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: '#FAF7F2' },
-    scrollContent: { flexGrow: 1, justifyContent: 'center', padding: 20 },
+    scrollContent: { flexGrow: 1, justifyContent: 'center', padding: 40, paddingTop: 60 },
     card: { width: '100%', maxWidth: 400, alignSelf: 'center' },
-    logo: { alignSelf: 'center', marginBottom: 20, marginTop: 20 },
-    title: { fontSize: 30, fontWeight: 'bold', textAlign: 'center', marginBottom: 40, color: '#292524' },
+    title: { fontSize: 30, fontWeight: 'bold', color: '#292524' },
     inputContainer: { paddingVertical: 4 },
     input: { backgroundColor: '#F5F0E8', padding: 16, borderRadius: 8, fontSize: 16, borderWidth: 1, borderColor: '#D4A574', color: '#292524' },
     mt2: { marginTop: 8 },
+    headerRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 12,
+        marginBottom: 20,
+    },
     mt5: { marginTop: 20 },
     primaryButton: { backgroundColor: '#78350F', padding: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center', elevation: 2 },
     primaryButtonText: { color: '#fff', fontSize: 16, fontWeight: 'bold' },
-    secondaryText: { textAlign: 'center', color: '#78716C', marginBottom: 8 },
-    secondaryButton: { padding: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: 'transparent', borderWidth: 1, borderColor: '#78350F' },
-    secondaryButtonText: { color: '#78350F', fontSize: 16, fontWeight: 'bold' },
+    switchAuthRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'flex-start',
+        gap: 6,
+        marginTop: 8,
+    },
+    secondaryText: {
+        color: '#78716C',
+        fontSize: 14,
+    },
+    secondaryLinkText: {
+        color: '#78350F',
+        fontSize: 14,
+        fontWeight: 'bold',
+        textDecorationLine: 'underline',
+    },
     separator: { flexDirection: 'row', alignItems: 'center', marginVertical: 20 },
     separatorLine: { flex: 1, height: 1, backgroundColor: '#D4A574' },
     separatorText: { marginHorizontal: 12, color: '#78716C', fontSize: 14 },
@@ -235,4 +252,5 @@ const styles = StyleSheet.create({
     googleButtonContent: { flexDirection: 'row', alignItems: 'center' },
     googleIcon: { fontSize: 20, fontWeight: 'bold', color: '#4285F4', marginRight: 10 },
     googleButtonText: { color: '#292524', fontSize: 16, fontWeight: '600' },
+
 });

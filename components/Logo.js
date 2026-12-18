@@ -12,7 +12,7 @@ import Svg, { Path } from 'react-native-svg';
  *   variant  — 'solid' (rempli) ou 'outline' (contour uniquement)
  *   style    — style additionnel sur le conteneur
  */
-export default function Logo({ size = 100, color = '#4D7C0F', variant = 'solid', style }) {
+export default function Logo({ size = 100, color = '#4D7C0F', variant = 'solid', style = undefined }) {
 
     if (variant === 'brand') {
         return (
