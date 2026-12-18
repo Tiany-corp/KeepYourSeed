@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
-import { StyleSheet, View, Text, FlatList, TouchableOpacity, SafeAreaView, ActivityIndicator } from 'react-native';
+import { StyleSheet, View, Text, FlatList, TouchableOpacity, ActivityIndicator } from 'react-native';
+import SafeScreen from '../components/SafeScreen';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import { ArrowLeft, Share2, Bean, Sprout, TreeDeciduous } from 'lucide-react-native';
 import AppHeader from '../components/AppHeader';
@@ -96,7 +97,7 @@ export default function GardenScreen() {
     };
 
     return (
-        <SafeAreaView style={styles.container}>
+        <SafeScreen style={styles.container}>
             <AppHeader
                 onOpenSettings={() => setDrawerOpen(true)}
                 title={
@@ -153,7 +154,7 @@ export default function GardenScreen() {
                     />
                 )}
             </View>
-        </SafeAreaView>
+        </SafeScreen>
     );
 }
 

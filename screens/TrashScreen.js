@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext, useCallback } from 'react';
-import { View, Text, FlatList, StyleSheet, TouchableOpacity, SafeAreaView, Alert, Platform, ActivityIndicator, Modal, ScrollView } from 'react-native';
+import { View, Text, FlatList, StyleSheet, TouchableOpacity, Alert, Platform, ActivityIndicator, Modal, ScrollView } from 'react-native';
+import SafeScreen from '../components/SafeScreen';
 import Animated, { FadeInUp } from 'react-native-reanimated';
 import { getRecordings, restoreRecording, permanentlyDeleteRecording, markAsKeepLocalOnly } from '../services/storage';
 import { restoreRecordingFromCloud, permanentlyDeleteFromCloud, fetchTrashRecordings } from '../services/cloud';
@@ -196,7 +197,7 @@ export default function TrashScreen({ navigation }) {
     );
 
     return (
-        <SafeAreaView style={styles.container}>
+        <SafeScreen style={styles.container}>
             <AppHeader
                 title="Ma Corbeille"
                 showLogo={false}
@@ -353,7 +354,7 @@ export default function TrashScreen({ navigation }) {
                     </View>
                 </View>
             </Modal>
-        </SafeAreaView>
+        </SafeScreen>
     );
 }
 

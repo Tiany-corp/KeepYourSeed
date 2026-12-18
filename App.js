@@ -1,4 +1,5 @@
 import React, { Component, useState, useEffect, createContext, useContext } from 'react';
+import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, View, Text, Platform, AppState } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
@@ -171,15 +172,17 @@ function AppContent() {
 
 export default function App() {
   return (
-    <ErrorBoundary>
-      <AlertProvider>
-        <AudioPlayerProvider>
-          <View style={styles.container}>
-            <AppContent />
-          </View>
-        </AudioPlayerProvider>
-      </AlertProvider>
-    </ErrorBoundary>
+    <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+      <ErrorBoundary>
+        <AlertProvider>
+          <AudioPlayerProvider>
+            <View style={styles.container}>
+              <AppContent />
+            </View>
+          </AudioPlayerProvider>
+        </AlertProvider>
+      </ErrorBoundary>
+    </SafeAreaProvider>
   );
 }
 

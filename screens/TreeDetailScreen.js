@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, SafeAreaView, ActivityIndicator, useWindowDimensions } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, useWindowDimensions } from 'react-native';
+import SafeScreen from '../components/SafeScreen';
 import { ArrowLeft, HeartPlus, Leaf, Apple, ScanHeart, Mic } from 'lucide-react-native';
 import { useNavigation, useRoute, useIsFocused } from '@react-navigation/native';
 import { getRecordings, saveRecording } from '../services/storage';
@@ -68,12 +69,12 @@ export default function TreeDetailScreen() {
 
     if (!freshTree) {
         return (
-            <SafeAreaView style={styles.container}>
+            <SafeScreen style={styles.container}>
                 <Text style={styles.errorText}>Arbre introuvable.</Text>
                 <TouchableOpacity onPress={() => navigation.goBack()}>
                     <Text style={{ color: '#D97706' }}>Retour</Text>
                 </TouchableOpacity>
-            </SafeAreaView>
+            </SafeScreen>
         );
     }
 
@@ -213,7 +214,7 @@ export default function TreeDetailScreen() {
     };
 
     return (
-        <SafeAreaView style={styles.container}>
+        <SafeScreen style={styles.container}>
             <AppHeader
                 onOpenSettings={() => setDrawerOpen(true)}
                 title="Mon jardin"
@@ -355,7 +356,7 @@ export default function TreeDetailScreen() {
                     setPendingRecording(null);
                 }}
             />
-        </SafeAreaView>
+        </SafeScreen>
     );
 }
 

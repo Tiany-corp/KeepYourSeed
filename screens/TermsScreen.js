@@ -1,11 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, SafeAreaView, Platform } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform } from 'react-native';
+import SafeScreen from '../components/SafeScreen';
 import { ArrowLeft, ShieldCheck, Lock, Cloud, Trash2 } from 'lucide-react-native';
 import Logo from '../components/Logo';
 
 export default function TermsScreen({ onBack }) {
     return (
-        <SafeAreaView style={styles.container}>
+        <SafeScreen style={styles.container}>
             <View style={styles.header}>
                 <TouchableOpacity onPress={onBack} style={styles.backButton}>
                     <ArrowLeft size={20} color="#78350F" />
@@ -70,7 +71,7 @@ export default function TermsScreen({ onBack }) {
                     </TouchableOpacity>
                 </View>
             </ScrollView>
-        </SafeAreaView>
+        </SafeScreen>
     );
 }
 
@@ -84,8 +85,8 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'space-between',
         paddingHorizontal: 20,
-        paddingTop: 50,
-        paddingVertical: 15,
+        paddingTop: Platform.OS === 'ios' ? 15 : 50,
+        paddingBottom: 15,
         borderBottomWidth: 1,
         borderBottomColor: '#E8D5BF',
     },

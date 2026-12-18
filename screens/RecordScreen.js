@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext, useCallback, useRef } from 'react';
-import { StyleSheet, View, SafeAreaView, ActivityIndicator, Text, TouchableOpacity, AppState } from 'react-native';
+import { StyleSheet, View, ActivityIndicator, Text, TouchableOpacity, AppState } from 'react-native';
+import SafeScreen from '../components/SafeScreen';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { AppContext } from '../contexts/AppContext';
 import useAudioRecorder from '../hooks/useAudioRecorder';
@@ -254,7 +255,7 @@ export default function RecordScreen() {
     );
 
     return (
-        <SafeAreaView style={styles.safeArea}>
+        <SafeScreen style={styles.safeArea}>
             <AppHeader
                 title={CustomHeaderTitle}
                 showLogo={false}
@@ -303,7 +304,7 @@ export default function RecordScreen() {
                 onConfirm={handleTitleConfirm}
                 onCancel={handleTitleCancel}
             />
-        </SafeAreaView>
+        </SafeScreen>
     );
 }
 

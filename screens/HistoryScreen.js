@@ -1,5 +1,6 @@
 import { useState, useEffect, useContext, useMemo, useCallback, useRef } from 'react';
-import { View, Text, FlatList, StyleSheet, TouchableOpacity, SafeAreaView, Alert, Platform, Modal, RefreshControl } from 'react-native';
+import { View, Text, FlatList, StyleSheet, TouchableOpacity, Alert, Platform, Modal, RefreshControl } from 'react-native';
+import SafeScreen from '../components/SafeScreen';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import Animated, { FadeInDown, withTiming } from 'react-native-reanimated';
 import { getRecordings, getDailyMemory, setPinnedThought, updateRecording, deleteRecording, getSeenDailyMemoryId, setSeenDailyMemoryId, getAutoSyncPreference, getDailyMemoryPrefTag, setDailyMemoryPrefTag, clearDailyMemoriesCache } from '../services/storage';
@@ -545,7 +546,7 @@ export default function HistoryScreen() {
     };
 
     return (
-        <SafeAreaView style={styles.container}>
+        <SafeScreen style={styles.container}>
             <AppHeader
                 onOpenSettings={() => setDrawerOpen(true)}
                 title="Historique"
@@ -651,7 +652,7 @@ export default function HistoryScreen() {
                 onCancel={handleEditCancel}
                 onDelete={handleEditDelete}
             />
-        </SafeAreaView>
+        </SafeScreen>
     );
 }
 
