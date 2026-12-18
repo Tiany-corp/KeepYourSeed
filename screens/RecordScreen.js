@@ -193,10 +193,10 @@ export default function RecordScreen() {
         };
 
         await saveRecording(newRecording);
-        
+
         if (type === 'message' && deliverDate) {
             scheduleTimeCapsuleNotification(title, deliverDate, recordingId);
-            
+
             // On vérifie si c'est pour aujourd'hui. Si oui, on vide le cache pour forcer 
             // son affichage immédiat (ou dès que l'heure sera passée) dans l'historique en haut.
             const todayStr = new Date().toISOString().split('T')[0];
@@ -244,7 +244,7 @@ export default function RecordScreen() {
     // Couleur marron (#78350F) pour équilibrer avec le menu hamburger à gauche
     const HistoryButton = (
         <TouchableOpacity onPress={handleGoToHistory} style={styles.historyButton}>
-            <Logo size={32} color="#78350F" variant="outline" />
+            <Logo size={35} color="#78350F" variant="outline" />
             {hasUnseenMemory && !isMemoryLoading && (
                 <View style={styles.historyBadge}>
                     <Text style={styles.historyBadgeText}>1</Text>
