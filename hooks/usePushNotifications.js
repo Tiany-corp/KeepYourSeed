@@ -48,14 +48,48 @@ const INSPIRING_MESSAGES = [
   "Quel verset t'as touché récemment ?",
 ];
 
+async function ensureAndroidNotificationChannel() {
+  if (Platform.OS === 'android') {
+    await Notifications.setNotificationChannelAsync('default', {
+      name: 'Rappels & Messages',
+      importance: Notifications.AndroidImportance.MAX,
+      vibrationPattern: [0, 250, 250, 250],
+      lightColor: '#FF231F7C',
+      sound: 'default',
+    });
+  }
+}
+
+let hasLoadedInitialReminders = false;
+
 export function usePushNotifications(session) {
   const [expoPushToken, setExpoPushToken] = useState('');
   const [notification, setNotification] = useState(false);
   const notificationListener = useRef();
   const responseListener = useRef();
 
+  // Recharger et planifier les rappels quotidiens locaux au démarrage (avec ou sans compte)
   useEffect(() => {
-    // Si l'utilisateur est connecté, on enregistre le token
+    if (Platform.OS === 'web' || hasLoadedInitialReminders) return;
+    hasLoadedInitialReminders = true;
+
+    const loadAndScheduleReminders = async () => {
+      try {
+        const enabled = await AsyncStorage.getItem('dailyReminderEnabled');
+        if (enabled === 'true') {
+          const time = await AsyncStorage.getItem('dailyReminderTime');
+          const [h, m] = (time || '20:00').split(':').map(Number);
+          await scheduleRotatingDailyReminders(h, m);
+        }
+      } catch (e) {
+        console.error("Erreur chargement rappels", e);
+      }
+    };
+    loadAndScheduleReminders();
+  }, []);
+
+  useEffect(() => {
+    // Si l'utilisateur est connecté, on enregistre le token push Supabase
     if (session?.user?.id) {
       registerForPushNotificationsAsync().then(token => {
         if (token) {
@@ -63,23 +97,6 @@ export function usePushNotifications(session) {
           saveTokenToSupabase(token, session.user.id);
         }
       });
-
-      // Recharger et planifier les rappels quotidiens si activé
-      const loadAndScheduleReminders = async () => {
-        try {
-          const enabled = await AsyncStorage.getItem('dailyReminderEnabled');
-          if (enabled === 'true') {
-            const time = await AsyncStorage.getItem('dailyReminderTime');
-            if (time) {
-              const [h, m] = time.split(':').map(Number);
-              scheduleRotatingDailyReminders(h, m);
-            }
-          }
-        } catch (e) {
-          console.error("Erreur chargement rappels", e);
-        }
-      };
-      loadAndScheduleReminders();
     }
 
     // Écouteur quand une notification est reçue (app ouverte)
@@ -101,14 +118,7 @@ export function usePushNotifications(session) {
   async function registerForPushNotificationsAsync() {
     let token;
 
-    if (Platform.OS === 'android') {
-      await Notifications.setNotificationChannelAsync('default', {
-        name: 'default',
-        importance: Notifications.AndroidImportance.MAX,
-        vibrationPattern: [0, 250, 250, 250],
-        lightColor: '#FF231F7C',
-      });
-    }
+    await ensureAndroidNotificationChannel();
 
     if (Device.isDevice) {
       const { status: existingStatus } = await Notifications.getPermissionsAsync();
@@ -179,11 +189,14 @@ export function usePushNotifications(session) {
   }
 
   async function cancelDailyReminder() {
+    if (Platform.OS === 'web') return;
     await Notifications.cancelAllScheduledNotificationsAsync();
     console.log('Toutes les notifications programmées ont été annulées.');
   }
 
   async function scheduleRotatingDailyReminders(hour, minute) {
+    if (Platform.OS === 'web') return false;
+    await ensureAndroidNotificationChannel();
     await cancelDailyReminder(); // On nettoie les anciennes
 
     const { status } = await Notifications.getPermissionsAsync();
@@ -246,15 +259,7 @@ export async function scheduleTimeCapsuleNotification(title, deliverDate, record
   if (targetDate <= new Date()) return false;
 
   try {
-    if (Platform.OS === 'android') {
-      await Notifications.setNotificationChannelAsync('default', {
-        name: 'Rappels & Messages',
-        importance: Notifications.AndroidImportance.MAX,
-        vibrationPattern: [0, 250, 250, 250],
-        lightColor: '#FF231F7C',
-        sound: 'default',
-      });
-    }
+    await ensureAndroidNotificationChannel();
 
     const { status } = await Notifications.getPermissionsAsync();
     if (status !== 'granted') {

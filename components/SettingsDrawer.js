@@ -332,265 +332,247 @@ export default function SettingsDrawer({ visible, onClose, session, onDataCleare
 
                 <View style={styles.separator} />
 
-                {/* Menu items — seulement si connecté */}
-                {session?.user ? (
-                    <ScrollView style={styles.menuContainer} showsVerticalScrollIndicator={false}>
+                {/* Menu items */}
+                <ScrollView style={styles.menuContainer} showsVerticalScrollIndicator={false}>
+                    {/* =================================================== */}
+                    {/* 1ère SECTION : FONCTIONNALITÉS CLOUD (avec compte)  */}
+                    {/* =================================================== */}
+                    {session?.user && (
+                        <>
+                            {/* Info de stockage CLOUD */}
+                            <View style={{ paddingVertical: 10, paddingHorizontal: 20 }}>
+                                <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
+                                    <Cloud size={20} color="#78350F" style={[styles.menuIcon, { marginTop: 2 }]} />
+                                    <View style={{ flex: 1 }}>
+                                        {/* Ligne 1 : Titre et Chiffres */}
+                                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                                            <Text style={[styles.menuItemText, { fontSize: 15 }]}>Stockage Cloud</Text>
+                                            <Text style={{ fontSize: 12, fontWeight: '600', color: (cloudUsage / cloudQuota) > 0.9 ? '#991B1B' : '#A8A29E' }}>
+                                                {formatStorageRatio(cloudUsage, cloudQuota)}
+                                            </Text>
+                                        </View>
 
-                        {/* =================================================== */}
-                        {/* 1ère SECTION : FONCTIONNALITÉS CLOUD (avec compte) */}
-                        {/* =================================================== */}
+                                        {/* Ligne 2 : La barre */}
+                                        <View style={{ height: 6, backgroundColor: '#E8D5BF', borderRadius: 3, overflow: 'hidden' }}>
+                                            <View
+                                                style={{
+                                                    height: '100%',
+                                                    width: `${Math.min((cloudUsage / cloudQuota) * 100, 100)}%`,
+                                                    backgroundColor: (cloudUsage / cloudQuota) > 0.9 ? '#DC2626' : '#78350F',
+                                                    borderRadius: 3
+                                                }}
+                                            />
+                                        </View>
 
-                        {/* Info de stockage CLOUD */}
-                        <View style={{ paddingVertical: 10, paddingHorizontal: 20 }}>
-                            <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-                                <Cloud size={20} color="#78350F" style={[styles.menuIcon, { marginTop: 2 }]} />
-                                <View style={{ flex: 1 }}>
-                                    {/* Ligne 1 : Titre et Chiffres */}
-                                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                                        <Text style={[styles.menuItemText, { fontSize: 15 }]}>Stockage Cloud</Text>
-                                        <Text style={{ fontSize: 12, fontWeight: '600', color: (cloudUsage / cloudQuota) > 0.9 ? '#991B1B' : '#A8A29E' }}>
-                                            {formatStorageRatio(cloudUsage, cloudQuota)}
-                                        </Text>
+                                        {/* Ligne 3 : Alerte dynamique selon le quota */}
+                                        {cloudUsage >= cloudQuota ? (
+                                            <Text style={{ fontSize: 11, color: '#DC2626', marginTop: 6, fontWeight: '700' }}>
+                                                ❌ Quota atteint. Vos prochains audios seront sauvegardés uniquement sur ce téléphone.
+                                            </Text>
+                                        ) : (cloudUsage / cloudQuota) > 0.9 ? (
+                                            <Text style={{ fontSize: 11, color: '#D97706', marginTop: 6, fontWeight: '500' }}>
+                                                ⚠️ Quota presque atteint, pensez à faire du tri.
+                                            </Text>
+                                        ) : null}
                                     </View>
-
-                                    {/* Ligne 2 : La barre */}
-                                    <View style={{ height: 6, backgroundColor: '#E8D5BF', borderRadius: 3, overflow: 'hidden' }}>
-                                        <View
-                                            style={{
-                                                height: '100%',
-                                                width: `${Math.min((cloudUsage / cloudQuota) * 100, 100)}%`,
-                                                backgroundColor: (cloudUsage / cloudQuota) > 0.9 ? '#DC2626' : '#78350F',
-                                                borderRadius: 3
-                                            }}
-                                        />
-                                    </View>
-
-                                    {/* Ligne 3 : Alerte dynamique selon le quota */}
-                                    {cloudUsage >= cloudQuota ? (
-                                        <Text style={{ fontSize: 11, color: '#DC2626', marginTop: 6, fontWeight: '700' }}>
-                                            ❌ Quota atteint. Vos prochains audios seront sauvegardés uniquement sur ce téléphone.
-                                        </Text>
-                                    ) : (cloudUsage / cloudQuota) > 0.9 ? (
-                                        <Text style={{ fontSize: 11, color: '#D97706', marginTop: 6, fontWeight: '500' }}>
-                                            ⚠️ Quota presque atteint, pensez à faire du tri.
-                                        </Text>
-                                    ) : null}
                                 </View>
                             </View>
-                        </View>
 
-                        {/* Save Cloud Auto (Switch) */}
-                        <View style={[styles.menuItem, { paddingVertical: 10, justifyContent: 'space-between' }]}>
-                            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                {autoSync ? (
-                                    <Cloud size={20} color="#10B981" style={styles.menuIcon} />
-                                ) : (
-                                    <CloudOff size={20} color="#78716C" opacity={0.6} style={styles.menuIcon} />
-                                )}
-                                <Text style={styles.menuItemText}>Sauvegarde Auto</Text>
-                            </View>
-                            <Switch
-                                value={autoSync}
-                                onValueChange={async (value) => {
-                                    if (value) {
-                                        setShowAutoSyncModal(true);
-                                    } else {
-                                        setAutoSync(false);
-                                        await setAutoSyncPreference(false);
-                                    }
-                                }}
-                                trackColor={{ false: '#E7E5E4', true: '#D4A574' }}
-                                thumbColor={autoSync ? '#78350F' : '#F5F5F4'}
-                            />
-                        </View>
-
-                        {/* Enregistrer dans le cloud (Bouton synchro manuelle) */}
-                        <TouchableOpacity
-                            style={styles.menuItem}
-                            onPress={handleSync}
-                            disabled={isSyncing}
-                        >
-                            <CloudUpload size={20} color="#78350F" style={styles.menuIcon} />
-                            <Text style={styles.menuItemText}>
-                                {isSyncing ? 'Synchronisation...' : 'Enregistrer dans le cloud'}
-                            </Text>
-                            {isSyncing && <ActivityIndicator size="small" color="#78350F" style={{ marginLeft: 10 }} />}
-                        </TouchableOpacity>
-
-                        {/* =================================================== */}
-                        {/* 2ème SECTION : FONCTIONNALITÉS LOCALES (sans compte) */}
-                        {/* =================================================== */}
-                        <View style={[styles.separator, { marginVertical: 10 }]} />
-
-                        {/* Stockage local */}
-                        <View style={{ paddingVertical: 10, paddingHorizontal: 20 }}>
-                            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                            {/* Save Cloud Auto (Switch) */}
+                            <View style={[styles.menuItem, { paddingVertical: 10, justifyContent: 'space-between' }]}>
                                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                    <Database size={20} color="#78350F" style={styles.menuIcon} />
-                                    <View>
-                                        <Text style={styles.menuItemText}>Stockage local</Text>
-                                        <Text style={{ fontSize: 13, color: '#A8A29E', marginTop: 2 }}>{storageStats.formattedSize} ({storageStats.local} audios)</Text>
-                                    </View>
-                                </View>
-                                {storageStats.local < storageStats.total && (
-                                    <TouchableOpacity
-                                        style={{ backgroundColor: '#FEF3C7', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12, alignItems: 'center' }}
-                                        onPress={async () => {
-                                            setIsSyncing(true);
-                                            const recordings = await getRecordings();
-                                            const { cacheSupabaseAudioLocally } = require('../services/storage');
-                                            await cacheSupabaseAudioLocally(recordings);
-                                            await loadStorageStats();
-                                            setIsSyncing(false);
-                                        }}
-                                    >
-                                        <Text style={{ fontSize: 12, color: '#D97706', fontWeight: '600' }}>
-                                            {(storageStats.total - storageStats.local)} en attente
-                                        </Text>
-                                        <Text style={{ fontSize: 10, color: '#D97706', marginTop: 2 }}>
-                                            (~{storageStats.missingMo} Mo)
-                                        </Text>
-                                    </TouchableOpacity>
-                                )}
-                            </View>
-                        </View>
-
-                        {/* Mon Jardin */}
-                        <TouchableOpacity
-                            style={styles.menuItem}
-                            onPress={() => { onClose(); navigation.navigate('Garden'); }}
-                        >
-                            <Trees size={20} color="#15803d" style={styles.menuIcon} />
-                            <Text style={styles.menuItemText}>Mon Jardin</Text>
-                        </TouchableOpacity>
-
-                        {/* Ma Corbeille */}
-                        <TouchableOpacity
-                            style={styles.menuItem}
-                            onPress={() => { onClose(); navigation.navigate('Trash'); }}
-                        >
-                            <Trash2 size={20} color="#78350F" style={styles.menuIcon} />
-                            <Text style={styles.menuItemText}>Ma Corbeille</Text>
-                        </TouchableOpacity>
-
-                        {/* Section Rappel Quotidien */}
-                        <View style={[styles.menuItem, { paddingVertical: 10, justifyContent: 'space-between' }]}>
-                            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <Bell size={20} color="#78350F" style={styles.menuIcon} />
-                                <View>
-                                    <Text style={styles.menuItemText}>Rappel quotidien</Text>
-                                    {dailyReminderEnabled && (
-                                        <Text style={{ fontSize: 12, color: '#A8A29E', marginTop: 2 }}>
-                                            Chaque jour à {dailyReminderTime}
-                                        </Text>
+                                    {autoSync ? (
+                                        <Cloud size={20} color="#10B981" style={styles.menuIcon} />
+                                    ) : (
+                                        <CloudOff size={20} color="#78716C" opacity={0.6} style={styles.menuIcon} />
                                     )}
+                                    <Text style={styles.menuItemText}>Sauvegarde Auto</Text>
                                 </View>
-                            </View>
-                            <Switch
-                                value={dailyReminderEnabled}
-                                onValueChange={async (value) => {
-                                    setDailyReminderEnabled(value);
-                                    await AsyncStorage.setItem('dailyReminderEnabled', value ? 'true' : 'false');
-                                    if (value) {
-                                        const [h, m] = dailyReminderTime.split(':').map(Number);
-                                        const success = await scheduleRotatingDailyReminders(h, m);
-                                        if (success) showAlert('Rappel activé', `Tu recevras un rappel inspirant tous les jours à ${dailyReminderTime}.`, 'success');
-                                    } else {
-                                        await cancelDailyReminder();
-                                        showAlert('Rappel désactivé', 'Les rappels quotidiens ont été annulés.', 'info');
-                                    }
-                                }}
-                                trackColor={{ false: '#E7E5E4', true: '#D4A574' }}
-                                thumbColor={dailyReminderEnabled ? '#78350F' : '#F5F5F4'}
-                            />
-                        </View>
-
-                        {dailyReminderEnabled && (
-                            <View style={{ flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', paddingRight: 20, marginBottom: 12 }}>
-                                <Text style={{ fontSize: 13, color: '#78350F', marginRight: 8 }}>Heure :</Text>
-
-                                <TouchableOpacity
-                                    style={{ backgroundColor: '#F3EFEA', borderRadius: 6, paddingVertical: 6, paddingHorizontal: 12, width: 65, alignItems: 'center' }}
-                                    onPress={() => setShowTimePicker(true)}
-                                    activeOpacity={0.7}
-                                >
-                                    <Text style={{ color: '#78350F', fontWeight: 'bold', fontSize: 14 }}>
-                                        {dailyReminderTime}
-                                    </Text>
-                                </TouchableOpacity>
-
-                                <TimeWheelPickerModal
-                                    visible={showTimePicker}
-                                    onClose={() => setShowTimePicker(false)}
-                                    initialTime={dailyReminderTime}
-                                    onSave={handleTimeSave}
+                                <Switch
+                                    value={autoSync}
+                                    onValueChange={async (value) => {
+                                        if (value) {
+                                            setShowAutoSyncModal(true);
+                                        } else {
+                                            setAutoSync(false);
+                                            await setAutoSyncPreference(false);
+                                        }
+                                    }}
+                                    trackColor={{ false: '#E7E5E4', true: '#D4A574' }}
+                                    thumbColor={autoSync ? '#78350F' : '#F5F5F4'}
                                 />
                             </View>
-                        )}
 
-                        {/* =================================================== */}
-                        {/* 3ème SECTION : GESTION DU COMPTE                    */}
-                        {/* =================================================== */}
-                        <View style={[styles.separator, { marginVertical: 16 }]} />
+                            {/* Enregistrer dans le cloud (Bouton synchro manuelle) */}
+                            <TouchableOpacity
+                                style={styles.menuItem}
+                                onPress={handleSync}
+                                disabled={isSyncing}
+                            >
+                                <CloudUpload size={20} color="#78350F" style={styles.menuIcon} />
+                                <Text style={styles.menuItemText}>
+                                    {isSyncing ? 'Synchronisation...' : 'Enregistrer dans le cloud'}
+                                </Text>
+                                {isSyncing && <ActivityIndicator size="small" color="#78350F" style={{ marginLeft: 10 }} />}
+                            </TouchableOpacity>
 
-                        <TouchableOpacity style={styles.menuItem} onPress={handleLogout}>
-                            <LogOut size={20} color="#991B1B" style={styles.menuIcon} />
-                            <Text style={[styles.menuItemText, { color: '#991B1B' }]}>Se déconnecter</Text>
-                        </TouchableOpacity>
+                            <View style={[styles.separator, { marginVertical: 10 }]} />
+                        </>
+                    )}
 
-                        <TouchableOpacity style={[styles.menuItem, { borderTopWidth: 1, borderTopColor: '#fecaca', marginTop: 16 }]} onPress={handleDeleteAccount}>
-                            <Trash2 size={20} color="#DC2626" style={styles.menuIcon} />
-                            <Text style={[styles.menuItemText, { color: '#DC2626', fontWeight: 'bold' }]}>Supprimer mon compte</Text>
-                        </TouchableOpacity>
-                    </ScrollView>
-                ) : (
-                    <ScrollView style={styles.menuContainer} showsVerticalScrollIndicator={false}>
-                        {/* Info de stockage local */}
-                        <View style={{ paddingVertical: 10, paddingHorizontal: 20 }}>
+                    {/* =================================================== */}
+                    {/* 2ème SECTION : FONCTIONNALITÉS LOCALES (sans compte) */}
+                    {/* =================================================== */}
+
+                    {/* Stockage local */}
+                    <View style={{ paddingVertical: 10, paddingHorizontal: 20 }}>
+                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                                 <Database size={20} color="#78350F" style={styles.menuIcon} />
                                 <View>
                                     <Text style={styles.menuItemText}>Stockage local</Text>
-                                    <Text style={{ fontSize: 13, color: '#A8A29E', marginTop: 2 }}>
-                                        {storageStats.formattedSize} ({storageStats.local} audios)
-                                    </Text>
+                                    <Text style={{ fontSize: 13, color: '#A8A29E', marginTop: 2 }}>{storageStats.formattedSize} ({storageStats.local} audios)</Text>
                                 </View>
                             </View>
+                            {session?.user && storageStats.local < storageStats.total && (
+                                <TouchableOpacity
+                                    style={{ backgroundColor: '#FEF3C7', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12, alignItems: 'center' }}
+                                    onPress={async () => {
+                                        setIsSyncing(true);
+                                        const recordings = await getRecordings();
+                                        const { cacheSupabaseAudioLocally } = require('../services/storage');
+                                        await cacheSupabaseAudioLocally(recordings);
+                                        await loadStorageStats();
+                                        setIsSyncing(false);
+                                    }}
+                                >
+                                    <Text style={{ fontSize: 12, color: '#D97706', fontWeight: '600' }}>
+                                        {(storageStats.total - storageStats.local)} en attente
+                                    </Text>
+                                    <Text style={{ fontSize: 10, color: '#D97706', marginTop: 2 }}>
+                                        (~{storageStats.missingMo} Mo)
+                                    </Text>
+                                </TouchableOpacity>
+                            )}
                         </View>
+                    </View>
 
-                        <TouchableOpacity
-                            style={styles.menuItem}
-                            onPress={() => { onClose(); navigation.navigate('Garden'); }}
-                        >
-                            <Trees size={20} color="#15803d" style={styles.menuIcon} />
-                            <Text style={styles.menuItemText}>Mon Jardin</Text>
-                        </TouchableOpacity>
+                    {/* Mon Jardin */}
+                    <TouchableOpacity
+                        style={styles.menuItem}
+                        onPress={() => { onClose(); navigation.navigate('Garden'); }}
+                    >
+                        <Trees size={20} color="#15803d" style={styles.menuIcon} />
+                        <Text style={styles.menuItemText}>Mon Jardin</Text>
+                    </TouchableOpacity>
 
-                        <TouchableOpacity
-                            style={styles.menuItem}
-                            onPress={() => { onClose(); navigation.navigate('Trash'); }}
-                        >
-                            <Trash2 size={20} color="#78350F" style={styles.menuIcon} />
-                            <Text style={styles.menuItemText}>Ma Corbeille</Text>
-                        </TouchableOpacity>
+                    {/* Ma Corbeille */}
+                    <TouchableOpacity
+                        style={styles.menuItem}
+                        onPress={() => { onClose(); navigation.navigate('Trash'); }}
+                    >
+                        <Trash2 size={20} color="#78350F" style={styles.menuIcon} />
+                        <Text style={styles.menuItemText}>Ma Corbeille</Text>
+                    </TouchableOpacity>
 
-                        <View style={[styles.separator, { marginVertical: 16 }]} />
+                    {/* Section Rappel Quotidien */}
+                    <View style={[styles.menuItem, { paddingVertical: 10, justifyContent: 'space-between' }]}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                            <Bell size={20} color="#78350F" style={styles.menuIcon} />
+                            <View>
+                                <Text style={styles.menuItemText}>Rappel quotidien</Text>
+                                {dailyReminderEnabled && (
+                                    <Text style={{ fontSize: 12, color: '#A8A29E', marginTop: 2 }}>
+                                        Chaque jour à {dailyReminderTime}
+                                    </Text>
+                                )}
+                            </View>
+                        </View>
+                        <Switch
+                            value={dailyReminderEnabled}
+                            onValueChange={async (value) => {
+                                if (value) {
+                                    const [h, m] = dailyReminderTime.split(':').map(Number);
+                                    const success = await scheduleRotatingDailyReminders(h, m);
+                                    if (success) {
+                                        setDailyReminderEnabled(true);
+                                        await AsyncStorage.setItem('dailyReminderEnabled', 'true');
+                                        showAlert('Rappel activé', `Tu recevras un rappel inspirant tous les jours à ${dailyReminderTime}.`, 'success');
+                                    } else {
+                                        setDailyReminderEnabled(false);
+                                        await AsyncStorage.setItem('dailyReminderEnabled', 'false');
+                                        showAlert('Permission requise', "Active les notifications dans les paramètres de ton téléphone pour recevoir les rappels.", 'error');
+                                    }
+                                } else {
+                                    setDailyReminderEnabled(false);
+                                    await AsyncStorage.setItem('dailyReminderEnabled', 'false');
+                                    await cancelDailyReminder();
+                                    showAlert('Rappel désactivé', 'Les rappels quotidiens ont été annulés.', 'info');
+                                }
+                            }}
+                            trackColor={{ false: '#E7E5E4', true: '#D4A574' }}
+                            thumbColor={dailyReminderEnabled ? '#78350F' : '#F5F5F4'}
+                        />
+                    </View>
 
-                        <TouchableOpacity
-                            style={styles.authButton}
-                            onPress={() => { onClose(); navigation.navigate('Auth', { initialMode: 'login' }); }}
-                        >
-                            <Text style={styles.authButtonText}>Se connecter</Text>
-                        </TouchableOpacity>
+                    {dailyReminderEnabled && (
+                        <View style={{ flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', paddingRight: 20, marginBottom: 12 }}>
+                            <Text style={{ fontSize: 13, color: '#78350F', marginRight: 8 }}>Heure :</Text>
 
-                        <TouchableOpacity
-                            style={[styles.authButton, styles.authButtonOutline]}
-                            onPress={() => { onClose(); navigation.navigate('Auth', { initialMode: 'signup' }); }}
-                        >
-                            <Text style={styles.authButtonOutlineText}>Créer un compte</Text>
-                        </TouchableOpacity>
-                    </ScrollView>
-                )}
+                            <TouchableOpacity
+                                style={{ backgroundColor: '#F3EFEA', borderRadius: 6, paddingVertical: 6, paddingHorizontal: 12, width: 65, alignItems: 'center' }}
+                                onPress={() => setShowTimePicker(true)}
+                                activeOpacity={0.7}
+                            >
+                                <Text style={{ color: '#78350F', fontWeight: 'bold', fontSize: 14 }}>
+                                    {dailyReminderTime}
+                                </Text>
+                            </TouchableOpacity>
+
+                            <TimeWheelPickerModal
+                                visible={showTimePicker}
+                                onClose={() => setShowTimePicker(false)}
+                                initialTime={dailyReminderTime}
+                                onSave={handleTimeSave}
+                            />
+                        </View>
+                    )}
+
+                    {/* =================================================== */}
+                    {/* 3ème SECTION : GESTION DU COMPTE / CONNEXION        */}
+                    {/* =================================================== */}
+                    <View style={[styles.separator, { marginVertical: 16 }]} />
+
+                    {session?.user ? (
+                        <>
+                            <TouchableOpacity style={styles.menuItem} onPress={handleLogout}>
+                                <LogOut size={20} color="#991B1B" style={styles.menuIcon} />
+                                <Text style={[styles.menuItemText, { color: '#991B1B' }]}>Se déconnecter</Text>
+                            </TouchableOpacity>
+
+                            <TouchableOpacity style={[styles.menuItem, { borderTopWidth: 1, borderTopColor: '#fecaca', marginTop: 16 }]} onPress={handleDeleteAccount}>
+                                <Trash2 size={20} color="#DC2626" style={styles.menuIcon} />
+                                <Text style={[styles.menuItemText, { color: '#DC2626', fontWeight: 'bold' }]}>Supprimer mon compte</Text>
+                            </TouchableOpacity>
+                        </>
+                    ) : (
+                        <>
+                            <TouchableOpacity
+                                style={styles.authButton}
+                                onPress={() => { onClose(); navigation.navigate('Auth', { initialMode: 'login' }); }}
+                            >
+                                <Text style={styles.authButtonText}>Se connecter</Text>
+                            </TouchableOpacity>
+
+                            <TouchableOpacity
+                                style={[styles.authButton, styles.authButtonOutline]}
+                                onPress={() => { onClose(); navigation.navigate('Auth', { initialMode: 'signup' }); }}
+                            >
+                                <Text style={styles.authButtonOutlineText}>Créer un compte</Text>
+                            </TouchableOpacity>
+                        </>
+                    )}
+                </ScrollView>
 
                 {/* Footer avec interaction cachée */}
                 <TouchableOpacity
