@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
-import { View, Text, TouchableOpacity, Animated, Platform, Alert, StyleSheet, Switch, ActivityIndicator, ScrollView, TextInput, Modal, InteractionManager } from 'react-native';
+import { View, Text, TouchableOpacity, Pressable, Animated, Platform, Alert, StyleSheet, Switch, ActivityIndicator, ScrollView, TextInput, Modal, InteractionManager } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useAlert } from '../contexts/AlertContext';
 import { supabase } from '../services/supabase';
 import { clearRecordings, getWifiOnlyPreference, setWifiOnlyPreference, getAutoSyncPreference, setAutoSyncPreference, getCloudQuota, setCloudQuota, getRecordings, calculateStorageSize, formatSize, formatStorageRatio } from '../services/storage';
-import { Settings, X, Trash2, LogOut, LogIn, CloudUpload, ShieldCheck, Database, Info, Wifi, RefreshCcw, Inbox, Cloud, CloudOff, Wrench, Bell, Send, Trees } from 'lucide-react-native';
+import { Settings, X, Trash2, LogOut, LogIn, CloudUpload, ShieldCheck, Database, Info, Wifi, RefreshCcw, Inbox, Cloud, CloudOff, Wrench, Bell, Send, Trees, UserPlus } from 'lucide-react-native';
 import * as Notifications from 'expo-notifications';
 import { fetchTotalCloudUsage } from '../services/cloud';
 import { syncAll, forcePushAllLocalNotes } from '../services/sync';
@@ -14,6 +14,21 @@ import { usePushNotifications } from '../hooks/usePushNotifications';
 import TimeWheelPickerModal from './TimeWheelPickerModal';
 
 const DRAWER_WIDTH = 280;
+
+const ACCOUNT_PERKS = [
+    {
+        icon: Cloud,
+        color: '#78350F',
+        bold: 'Sauvegarde en ligne',
+        rest: "Jusqu'à environ 30 audios d'1 min récupé si tu perds ou changes de téléphone.",
+    },
+    {
+        icon: ShieldCheck,
+        color: '#D97706',
+        bold: 'Zéro perte',
+        rest: 'Tes enregistrements déjà faits sont conservés et sauvegardés automatiquement.',
+    },
+];
 
 export default function SettingsDrawer({ visible, onClose, session, onDataCleared, onGoToAuth }) {
     const slideAnim = useRef(new Animated.Value(-DRAWER_WIDTH)).current;
@@ -35,6 +50,7 @@ export default function SettingsDrawer({ visible, onClose, session, onDataCleare
     const [dailyReminderTime, setDailyReminderTime] = useState('20:00');
     const [showTimePicker, setShowTimePicker] = useState(false);
     const [showAutoSyncModal, setShowAutoSyncModal] = useState(false);
+    const [showAccountBenefitsModal, setShowAccountBenefitsModal] = useState(false);
 
     const handleConfirmAutoSync = async () => {
         setAutoSync(true);
@@ -320,14 +336,24 @@ export default function SettingsDrawer({ visible, onClose, session, onDataCleare
                         </Text>
                     </View>
                 ) : (
-                    <View style={styles.userInfoContainer}>
-                        <View style={[styles.avatar, { backgroundColor: '#A8A29E' }]}>
-                            <Text style={styles.avatarText}>?</Text>
+                    <TouchableOpacity
+                        style={styles.userInfoContainer}
+                        onPress={() => setShowAccountBenefitsModal(true)}
+                        activeOpacity={0.7}
+                    >
+                        <View style={styles.guestAvatar}>
+                            <UserPlus size={26} color="#78350F" strokeWidth={1.8} />
                         </View>
                         <Text style={styles.notConnectedText}>
-                            Connecte-toi pour sauvegarder{'\n'}tes pensées sur ton compte.
+                            Crée un compte gratuit pour retrouver
                         </Text>
-                    </View>
+                        <View style={styles.notConnectedBottomRow}>
+                            <Text style={styles.notConnectedText}>
+                                tes pensées n'importe où.
+                            </Text>
+                            <Info size={15} color="#78350F" strokeWidth={2} />
+                        </View>
+                    </TouchableOpacity>
                 )}
 
                 <View style={styles.separator} />
@@ -621,6 +647,64 @@ export default function SettingsDrawer({ visible, onClose, session, onDataCleare
                     </View>
                 </View>
             </Modal>
+
+            {/* Modale présentant les avantages de la création de compte */}
+            <Modal
+                visible={showAccountBenefitsModal}
+                transparent={true}
+                animationType="fade"
+                statusBarTranslucent={true}
+                onRequestClose={() => setShowAccountBenefitsModal(false)}
+            >
+                <Pressable style={styles.modalBackdrop} onPress={() => setShowAccountBenefitsModal(false)}>
+                    <Pressable style={[styles.modalCard, styles.benefitsModalCard]} onPress={(e) => e.stopPropagation()}>
+                        <View style={styles.benefitsHeaderRow}>
+                            <Text style={styles.benefitsModalTitle}>Protège tes pensées</Text>
+                            <Logo size={32} variant="brand" />
+                        </View>
+
+                        <Text style={styles.freeSubtitle}>Compte gratuit • 30 Mo inclus</Text>
+
+                        <View style={styles.perksBox}>
+                            {ACCOUNT_PERKS.map((perk, idx) => {
+                                const PerkIcon = perk.icon;
+                                return (
+                                    <View key={idx} style={styles.perkRow}>
+                                        <View style={styles.perkIconCircle}>
+                                            <PerkIcon size={18} color={perk.color} strokeWidth={2} />
+                                        </View>
+                                        <View style={styles.perkTextCol}>
+                                            <Text style={styles.perkTextBold}>{perk.bold}</Text>
+                                            <Text style={styles.perkText}>{perk.rest}</Text>
+                                        </View>
+                                    </View>
+                                );
+                            })}
+                        </View>
+
+                        <View style={styles.modalButtonsRow}>
+                            <TouchableOpacity
+                                style={[styles.modalCancelButton, { flex: 0.85 }]}
+                                onPress={() => setShowAccountBenefitsModal(false)}
+                                activeOpacity={0.7}
+                            >
+                                <Text style={styles.modalCancelButtonText}>Plus tard</Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity
+                                style={[styles.modalConfirmButton, { flex: 1.35, paddingHorizontal: 10 }]}
+                                onPress={() => {
+                                    setShowAccountBenefitsModal(false);
+                                    onClose();
+                                    navigation.navigate('Auth', { initialMode: 'signup' });
+                                }}
+                                activeOpacity={0.8}
+                            >
+                                <Text style={[styles.modalConfirmButtonText, { fontSize: 14 }]} numberOfLines={1}>Créer un compte</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </Pressable>
+                </Pressable>
+            </Modal>
         </View>
     );
 }
@@ -647,7 +731,25 @@ const styles = StyleSheet.create({
     footer: { padding: 20, borderTopWidth: 1, borderTopColor: '#D4A574', alignItems: 'center' },
     footerLogo: { marginBottom: 6 },
     footerText: { fontSize: 12, color: '#78716C' },
-    notConnectedText: { fontSize: 14, color: '#78716C', textAlign: 'center', lineHeight: 20 },
+    notConnectedText: { fontSize: 13, color: '#78716C', textAlign: 'center', lineHeight: 19 },
+    notConnectedBottomRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 5,
+    },
+    guestAvatar: {
+        width: 64,
+        height: 64,
+        borderRadius: 32,
+        backgroundColor: '#F5F0E8',
+        borderWidth: 2,
+        borderColor: '#D4A574',
+        borderStyle: 'dashed',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginBottom: 12,
+    },
     guestHint: { fontSize: 14, color: '#A8A29E', textAlign: 'center', paddingHorizontal: 20, paddingVertical: 24, lineHeight: 20, fontStyle: 'italic' },
     authButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: '#78350F', marginHorizontal: 20, marginBottom: 12, paddingVertical: 14, borderRadius: 12 },
     authButtonText: { fontSize: 16, fontWeight: '600', color: '#FFFFFF' },
@@ -813,5 +915,62 @@ const styles = StyleSheet.create({
         fontSize: 15,
         fontWeight: 'bold',
         color: '#FFFFFF',
+    },
+    benefitsModalCard: {
+        maxWidth: 336,
+        paddingVertical: 28,
+        paddingHorizontal: 24,
+    },
+    benefitsHeaderRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 8,
+    },
+    benefitsModalTitle: {
+        fontSize: 19,
+        fontWeight: 'bold',
+        color: '#292524',
+    },
+    freeSubtitle: {
+        fontSize: 13,
+        fontWeight: '500',
+        color: '#78716C',
+        textAlign: 'center',
+        marginTop: 6,
+        marginBottom: 24,
+    },
+    perksBox: {
+        width: '100%',
+        gap: 18,
+        marginBottom: 28,
+    },
+    perkRow: {
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+        gap: 14,
+    },
+    perkIconCircle: {
+        width: 36,
+        height: 36,
+        borderRadius: 18,
+        backgroundColor: '#F5F0E8',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginTop: 2,
+    },
+    perkTextCol: {
+        flex: 1,
+    },
+    perkTextBold: {
+        fontSize: 14,
+        fontWeight: '700',
+        color: '#292524',
+        marginBottom: 3,
+    },
+    perkText: {
+        fontSize: 13,
+        color: '#78716C',
+        lineHeight: 19,
     },
 });
