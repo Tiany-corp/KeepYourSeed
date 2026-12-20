@@ -12,35 +12,9 @@ import Logo from './Logo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { usePushNotifications } from '../hooks/usePushNotifications';
 import TimeWheelPickerModal from './TimeWheelPickerModal';
+import AccountBenefitsModal from './AccountBenefitsModal';
 
 const DRAWER_WIDTH = 280;
-
-const ACCOUNT_PERKS = [
-    {
-        icon: Cloud,
-        color: '#78350F',
-        bold: 'Taille de la sauvegarde',
-        rest: "L'espace de la sauvegarde en ligne est de 30 Mo. Cela représente environ 30 audios d'1 min.",
-    },
-    {
-        icon: ShieldCheck,
-        color: '#D97706',
-        bold: 'Contrôle de ta sauvegarde',
-        rest: 'Par défaut, tes audios sont enregistré uniquement sur ton appareil. Ils sont sauvegardés sur ton compte uniquement lorsque tu actives la "Sauvegarde Auto."',
-    },
-    {
-        icon: RefreshCcw,
-        color: '#15803d',
-        bold: 'Synchronisation automatique',
-        rest: 'Tu rentrouveras tous tes audios et étiquettes personnalisées sauvegardés dès ta prochaine connexion sur un nouvel appareil.',
-    },
-    {
-        icon: Trash2,
-        color: '#B91C1C',
-        bold: 'Suppression en un clic',
-        rest: 'Tu peux supprimer toutes tes données en lignes à tous moment en supprimant ton compte. Tout des audios présent sur ton appareil resteront intact.',
-    },
-];
 
 export default function SettingsDrawer({ visible, onClose, session, onDataCleared, onGoToAuth }) {
     const slideAnim = useRef(new Animated.Value(-DRAWER_WIDTH)).current;
@@ -658,62 +632,15 @@ export default function SettingsDrawer({ visible, onClose, session, onDataCleare
             </Modal>
 
             {/* Modale présentant les avantages de la création de compte */}
-            <Modal
+            <AccountBenefitsModal
                 visible={showAccountBenefitsModal}
-                transparent={true}
-                animationType="fade"
-                statusBarTranslucent={true}
-                onRequestClose={() => setShowAccountBenefitsModal(false)}
-            >
-                <Pressable style={styles.modalBackdrop} onPress={() => setShowAccountBenefitsModal(false)}>
-                    <Pressable style={[styles.modalCard, styles.benefitsModalCard]} onPress={(e) => e.stopPropagation()}>
-                        <View style={styles.benefitsHeaderRow}>
-                            <Text style={styles.benefitsModalTitle}>Protège tes pensées</Text>
-                            <Logo size={32} variant="brand" />
-                        </View>
-
-                        <Text style={styles.freeSubtitle}>Compte gratuit • 30 Mo inclus</Text>
-
-                        <View style={styles.perksBox}>
-                            {ACCOUNT_PERKS.map((perk, idx) => {
-                                const PerkIcon = perk.icon;
-                                return (
-                                    <View key={idx} style={styles.perkRow}>
-                                        <View style={styles.perkIconCircle}>
-                                            <PerkIcon size={18} color={perk.color} strokeWidth={2} />
-                                        </View>
-                                        <View style={styles.perkTextCol}>
-                                            <Text style={styles.perkTextBold}>{perk.bold}</Text>
-                                            <Text style={styles.perkText}>{perk.rest}</Text>
-                                        </View>
-                                    </View>
-                                );
-                            })}
-                        </View>
-
-                        <View style={styles.modalButtonsRow}>
-                            <TouchableOpacity
-                                style={[styles.modalCancelButton, { flex: 0.85 }]}
-                                onPress={() => setShowAccountBenefitsModal(false)}
-                                activeOpacity={0.7}
-                            >
-                                <Text style={styles.modalCancelButtonText}>Plus tard</Text>
-                            </TouchableOpacity>
-                            <TouchableOpacity
-                                style={[styles.modalConfirmButton, { flex: 1.35, paddingHorizontal: 10 }]}
-                                onPress={() => {
-                                    setShowAccountBenefitsModal(false);
-                                    onClose();
-                                    navigation.navigate('Auth', { initialMode: 'signup' });
-                                }}
-                                activeOpacity={0.8}
-                            >
-                                <Text style={[styles.modalConfirmButtonText, { fontSize: 14 }]} numberOfLines={1}>Créer un compte</Text>
-                            </TouchableOpacity>
-                        </View>
-                    </Pressable>
-                </Pressable>
-            </Modal>
+                onClose={() => setShowAccountBenefitsModal(false)}
+                onCreateAccount={() => {
+                    setShowAccountBenefitsModal(false);
+                    onClose();
+                    navigation.navigate('Auth', { initialMode: 'signup' });
+                }}
+            />
         </View>
     );
 }
@@ -924,62 +851,5 @@ const styles = StyleSheet.create({
         fontSize: 15,
         fontWeight: 'bold',
         color: '#FFFFFF',
-    },
-    benefitsModalCard: {
-        maxWidth: 336,
-        paddingVertical: 28,
-        paddingHorizontal: 24,
-    },
-    benefitsHeaderRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 8,
-    },
-    benefitsModalTitle: {
-        fontSize: 19,
-        fontWeight: 'bold',
-        color: '#292524',
-    },
-    freeSubtitle: {
-        fontSize: 13,
-        fontWeight: '500',
-        color: '#78716C',
-        textAlign: 'center',
-        marginTop: 6,
-        marginBottom: 24,
-    },
-    perksBox: {
-        width: '100%',
-        gap: 14,
-        marginBottom: 24,
-    },
-    perkRow: {
-        flexDirection: 'row',
-        alignItems: 'flex-start',
-        gap: 14,
-    },
-    perkIconCircle: {
-        width: 36,
-        height: 36,
-        borderRadius: 18,
-        backgroundColor: '#F5F0E8',
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginTop: 2,
-    },
-    perkTextCol: {
-        flex: 1,
-    },
-    perkTextBold: {
-        fontSize: 14,
-        fontWeight: '700',
-        color: '#292524',
-        marginBottom: 3,
-    },
-    perkText: {
-        fontSize: 13,
-        color: '#78716C',
-        lineHeight: 19,
     },
 });
