@@ -9,14 +9,14 @@ export const ACCOUNT_PERKS = [
         icon: Cloud,
         color: '#78350F',
         bgColor: 'rgba(120, 53, 15, 0.10)',
-        bold: "Sauvegarde Cloud",
-        rest: "30 Mo d'espace en ligne offert pour sauvegarder tes pensées.",
+        bold: "Option Sauvegarde Cloud",
+        rest: "30 Mo d'espace en ligne alloué pour sauvegarder tes pensées.",
     },
     {
         icon: ShieldCheck,
         color: '#D97706',
         bgColor: 'rgba(217, 119, 6, 0.12)',
-        bold: 'Contrôle des sauvegardes',
+        bold: 'Sauvegarde sur mesure',
         rest: 'Rien n’est envoyé en ligne tant que tu n’actives pas la « Sauvegarde Auto ».',
     },
     {
@@ -24,14 +24,14 @@ export const ACCOUNT_PERKS = [
         color: '#15803d',
         bgColor: 'rgba(21, 128, 61, 0.10)',
         bold: 'Récupération automatique',
-        rest: 'Tes audios et étiquettes retrouvées dès ta connexion sur un nouvel appareil.',
+        rest: 'Tes audios et étiquettes retrouvées dès ta prochaine connexion sur un nouvel appareil.',
     },
     {
         icon: Trash2,
         color: '#B91C1C',
         bgColor: 'rgba(185, 28, 28, 0.10)',
-        bold: 'Suppression instantané',
-        rest: 'Supprimer ton compte efface tes données en ligne ; elles restent intactes sur ton téléphone.',
+        bold: 'Annulation instantané',
+        rest: 'Supprimer ton compte efface instantanément tes données en ligne ; elles resteront intactes sur ton téléphone.',
     },
 ];
 
@@ -72,8 +72,8 @@ export default function AccountBenefitsModal({
                     <View style={styles.headerRow}>
 
                         <View style={styles.headerTextCol}>
-                            <Text style={styles.title}>Avantages Seeder+</Text>
-                            <Text style={styles.subtitle}>Sauvegarde offerte • 30 Mo inclus</Text>
+                            <Text style={styles.title}>Avantages d'un compte</Text>
+                            <Text style={styles.subtitle}>Sauvegarde Cloud • 30 Mo inclus</Text>
                         </View>
 
                         <Logo size={37} variant='brand' />
@@ -123,7 +123,7 @@ export default function AccountBenefitsModal({
                     </View>
 
                     <Text style={styles.quickNote}>
-                        Prêt en moins d'1 min : juste une adresse mail et un mot de passe.
+                        Compte gratuit et prêt en moins d'1 min : juste une adresse mail et un mot de passe.
                     </Text>
                 </Pressable>
             </Pressable>
@@ -174,6 +174,7 @@ const styles = StyleSheet.create({
         fontSize: 18,
         fontWeight: 'bold',
         color: '#292524',
+        wrap : nowrap
     },
     subtitle: {
         fontSize: 12,

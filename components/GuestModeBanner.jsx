@@ -15,12 +15,12 @@ export default function GuestModeBanner({ onPress, disabled = false }) {
             activeOpacity={0.75}
         >
             <View style={styles.guestBannerHeader}>
-                <CloudOff size={16} color="#78350F" strokeWidth={2} />
+                <CloudOff size={16} color="rgba(120, 53, 15, 0.72)" strokeWidth={2} />
                 <Text style={styles.guestBannerTitle}>Continuer sans compte</Text>
-                <ArrowRight size={16} color="#78350F" strokeWidth={2} />
+                <ArrowRight size={16} color="rgba(120, 53, 15, 0.72)" strokeWidth={2} />
             </View>
             <Text style={styles.guestBannerSubtext}>
-                Mode 100% local : Tes audios et étiquettes personnalisées resteront sur ton téléphone, sans option de sauvegarde sur ton compte.
+                Mode 100 % local : audio et étiquettes enregistrées uniquement sur cet appareil.
             </Text>
         </TouchableOpacity>
     );
@@ -29,11 +29,11 @@ export default function GuestModeBanner({ onPress, disabled = false }) {
 const styles = StyleSheet.create({
     guestBanner: {
         width: '100%',
-        backgroundColor: '#F5F0E8',
+        backgroundColor: 'rgba(245, 240, 232, 0.55)',
         borderTopWidth: 1,
-        borderTopColor: '#D4A574',
-        paddingTop: 14,
-        paddingBottom: Platform.OS === 'ios' ? 30 : 20,
+        borderTopColor: 'rgba(212, 165, 116, 0.45)',
+        paddingTop: 12,
+        paddingBottom: Platform.OS === 'ios' ? 26 : 16,
         paddingHorizontal: 20,
         alignItems: 'center',
     },
@@ -45,15 +45,15 @@ const styles = StyleSheet.create({
         marginBottom: 4,
     },
     guestBannerTitle: {
-        color: '#78350F',
+        color: 'rgba(120, 53, 15, 0.72)',
         fontSize: 15,
         fontWeight: '700',
     },
     guestBannerSubtext: {
         textAlign: 'center',
-        color: '#78716C',
+        color: 'rgba(120, 113, 108, 0.8)',
         fontSize: 12,
         lineHeight: 16,
-        maxWidth: 280,
+        maxWidth: 320,
     },
 });

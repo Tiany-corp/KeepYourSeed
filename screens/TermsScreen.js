@@ -19,7 +19,7 @@ export default function TermsScreen({ onBack }) {
                 <View style={styles.introSection}>
                     <Logo size={60} style={styles.logo} variant="brand" />
                     <Text style={styles.appName}>Keep Your Seeds</Text>
-                    <Text style={styles.version}>Version 1.0</Text>
+                    <Text style={styles.version}>Version 1.0.0</Text>
                 </View>
 
                 <View style={styles.card}>
@@ -58,7 +58,7 @@ export default function TermsScreen({ onBack }) {
                         <Text style={styles.sectionTitle}>4. Suppression des comptes</Text>
                     </View>
                     <Text style={styles.text}>
-                        Vous restez maître de vos données. À tout moment, vous pouvez supprimer vos enregistrements locaux. La suppression du compte engendre la suppression définitive de vos audios sur le Cloud.
+                        Vous restez maître de vos données. À tout moment, vous pouvez supprimer vos enregistrements locaux. La suppression du compte engendre la suppression définitive de vos audios en ligne tout en les gardant intactes sur votre appareil.
                     </Text>
                 </View>
 

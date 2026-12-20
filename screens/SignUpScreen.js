@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Alert, View, Text, TextInput, TouchableOpacity, ActivityIndicator, StyleSheet, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import React, { useRef, useState } from 'react';
+import { Alert, Animated, View, Text, TextInput, TouchableOpacity, ActivityIndicator, StyleSheet, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import { supabase } from '../services/supabase';
 import { signInWithGoogle } from '../services/googleAuth';
 import { signInWithApple } from '../services/appleAuth';
@@ -17,16 +17,33 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
     const [googleLoading, setGoogleLoading] = useState(false);
     const [appleLoading, setAppleLoading] = useState(false);
     const [acceptedTerms, setAcceptedTerms] = useState(false);
+    const [termsError, setTermsError] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [showBenefitsModal, setShowBenefitsModal] = useState(false);
+    const termsShakeAnim = useRef(new Animated.Value(0)).current;
     const isBusy = loading || googleLoading || appleLoading;
 
+    function triggerTermsShake() {
+        termsShakeAnim.setValue(0);
+        Animated.sequence([
+            Animated.timing(termsShakeAnim, { toValue: -7, duration: 55, useNativeDriver: true }),
+            Animated.timing(termsShakeAnim, { toValue: 7, duration: 55, useNativeDriver: true }),
+            Animated.timing(termsShakeAnim, { toValue: -5, duration: 55, useNativeDriver: true }),
+            Animated.timing(termsShakeAnim, { toValue: 5, duration: 55, useNativeDriver: true }),
+            Animated.timing(termsShakeAnim, { toValue: 0, duration: 55, useNativeDriver: true }),
+        ]).start();
+    }
+
+    function requireAcceptedTerms() {
+        if (acceptedTerms) return true;
+        setTermsError(true);
+        triggerTermsShake();
+        return false;
+    }
+
     async function signUpWithEmail() {
-        if (!acceptedTerms) {
-            Alert.alert('Conditions requises', "Veuillez accepter les conditions d'utilisation et la politique de confidentialité.");
-            return;
-        }
+        if (!requireAcceptedTerms()) return;
         if (password !== confirmPassword) {
             Alert.alert('Erreur', 'Les mots de passe ne correspondent pas.');
             return;
@@ -58,10 +75,7 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
     }
 
     async function handleGoogleSignIn() {
-        if (!acceptedTerms) {
-            Alert.alert('Conditions requises', "Veuillez accepter les conditions d'utilisation et la politique de confidentialité.");
-            return;
-        }
+        if (!requireAcceptedTerms()) return;
         setGoogleLoading(true);
         try {
             await signInWithGoogle();
@@ -74,10 +88,7 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
     }
 
     async function handleAppleSignIn() {
-        if (!acceptedTerms) {
-            Alert.alert('Conditions requises', "Veuillez accepter les conditions d'utilisation et la politique de confidentialité.");
-            return;
-        }
+        if (!requireAcceptedTerms()) return;
         setAppleLoading(true);
         try {
             const result = await signInWithApple();
@@ -94,22 +105,24 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
             <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
                 <View style={styles.card}>
                     <View style={styles.headerRow}>
-                        <View style={styles.headerTextCol}>
+                        <View style={styles.titleRow}>
                             <Text style={styles.title}>Créer un compte</Text>
                             <TouchableOpacity
-                                style={styles.subtitleRow}
                                 onPress={() => setShowBenefitsModal(true)}
                                 activeOpacity={0.7}
-                                hitSlop={{ top: 8, bottom: 8, left: 4, right: 10 }}
+                                hitSlop={{ top: 10, bottom: 10, left: 8, right: 10 }}
+                                style={{ marginBottom: 12 }}
                             >
-                                <Text style={styles.subtitle}>Gratuit • Avantages Seeder+</Text>
-                                <Info size={14} color="#78350F" strokeWidth={2} />
+                                <Info size={13} color="#292524" strokeWidth={2} />
                             </TouchableOpacity>
                         </View>
                         <Logo size={42} variant="brand" />
                     </View>
 
+
+
                     <View style={styles.inputContainer}>
+                        <Text style={styles.inputLabel}>Email</Text>
                         <TextInput
                             onChangeText={(text) => setEmail(text)}
                             value={email}
@@ -121,12 +134,13 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                     </View>
 
                     <View style={[styles.inputContainer, styles.mt2]}>
+                        <Text style={styles.inputLabel}>Mot de passe</Text>
                         <View style={{ position: 'relative' }}>
                             <TextInput
                                 onChangeText={(text) => setPassword(text)}
                                 value={password}
                                 secureTextEntry={!showPassword}
-                                placeholder="Mot de passe"
+                                placeholder="••••••••"
                                 autoCapitalize={'none'}
                                 style={[styles.input, { paddingRight: 50 }]}
                                 placeholderTextColor="#999"
@@ -141,12 +155,13 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                     </View>
 
                     <View style={[styles.inputContainer, styles.mt2]}>
+                        <Text style={styles.inputLabel}>Confirmer le mot de passe</Text>
                         <View style={{ position: 'relative' }}>
                             <TextInput
                                 onChangeText={(text) => setConfirmPassword(text)}
                                 value={confirmPassword}
                                 secureTextEntry={!showConfirmPassword}
-                                placeholder="Confirmer le mot de passe"
+                                placeholder="••••••••"
                                 autoCapitalize={'none'}
                                 style={[styles.input, { paddingRight: 50 }]}
                                 placeholderTextColor="#999"
@@ -160,6 +175,16 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                         </View>
                     </View>
 
+                    <View style={[styles.inputContainer, styles.mt5]}>
+                        <TouchableOpacity
+                            style={styles.primaryButton}
+                            onPress={signUpWithEmail}
+                            disabled={isBusy}
+                        >
+                            {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>Créer mon compte*</Text>}
+                        </TouchableOpacity>
+                    </View>
+
                     <View style={styles.switchAuthRow}>
                         <Text style={styles.secondaryText}>Déjà un compte ?</Text>
                         <TouchableOpacity
@@ -167,16 +192,6 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                             disabled={isBusy}
                         >
                             <Text style={styles.secondaryLinkText}>Connecte-toi !</Text>
-                        </TouchableOpacity>
-                    </View>
-
-                    <View style={[styles.inputContainer, styles.mt5]}>
-                        <TouchableOpacity
-                            style={[styles.primaryButton, !acceptedTerms && { opacity: 0.5 }]}
-                            onPress={signUpWithEmail}
-                            disabled={isBusy}
-                        >
-                            {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>Créer mon compte*</Text>}
                         </TouchableOpacity>
                     </View>
 
@@ -193,7 +208,7 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
 
                     <View style={styles.inputContainer}>
                         <TouchableOpacity
-                            style={[styles.googleButton, !acceptedTerms && { opacity: 0.5 }]}
+                            style={styles.googleButton}
                             onPress={handleGoogleSignIn}
                             disabled={isBusy}
                         >
@@ -208,35 +223,41 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                         </TouchableOpacity>
                     </View>
 
-                    <View style={{ flexDirection: 'row', alignItems: 'flex-start', marginTop: 24, paddingHorizontal: 4 }}>
+                    <Animated.View style={{ flexDirection: 'row', alignItems: 'flex-start', marginTop: 14, paddingHorizontal: 4, transform: [{ translateX: termsShakeAnim }] }}>
                         <TouchableOpacity
-                            onPress={() => setAcceptedTerms(!acceptedTerms)}
+                            onPress={() => {
+                                const next = !acceptedTerms;
+                                setAcceptedTerms(next);
+                                if (next) setTermsError(false);
+                            }}
                             style={{
-                                width: 24,
-                                height: 24,
-                                borderRadius: 7,
+                                width: 22,
+                                height: 22,
+                                borderRadius: 6,
                                 borderWidth: 2,
-                                borderColor: acceptedTerms ? '#78350F' : '#D4A574',
-                                backgroundColor: acceptedTerms ? '#78350F' : 'transparent',
+                                borderColor: termsError ? '#DC2626' : (acceptedTerms ? '#78350F' : '#D4A574'),
+                                backgroundColor: acceptedTerms ? '#78350F' : (termsError ? 'rgba(220, 38, 38, 0.08)' : 'transparent'),
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 marginRight: 10,
                                 marginTop: 1,
                             }}
                         >
-                            {acceptedTerms && <Check size={14} color="#FFFFFF" strokeWidth={3} />}
+                            {acceptedTerms && <Check size={13} color="#FFFFFF" strokeWidth={3} />}
                         </TouchableOpacity>
-                        <Text style={{ flex: 1, color: '#78716C', fontSize: 13, lineHeight: 20 }}>
+                        <Text style={{ flex: 1, color: termsError ? '#DC2626' : '#78716C', fontSize: 12.5, lineHeight: 18 }}>
                             *J'accepte les{' '}
-                            <Text onPress={onShowTerms} style={{ color: '#78350F', fontWeight: 'bold', textDecorationLine: 'underline' }}>
+                            <Text onPress={onShowTerms} style={{ color: termsError ? '#DC2626' : '#78350F', fontWeight: 'bold', textDecorationLine: 'underline' }}>
                                 Conditions d'Utilisation
                             </Text>
                             {' '}et la{' '}
-                            <Text onPress={onShowTerms} style={{ color: '#78350F', fontWeight: 'bold', textDecorationLine: 'underline' }}>
+                            <Text onPress={onShowTerms} style={{ color: termsError ? '#DC2626' : '#78350F', fontWeight: 'bold', textDecorationLine: 'underline' }}>
                                 Politique de Confidentialité
                             </Text>
                         </Text>
-                    </View>
+                    </Animated.View>
+
+
                 </View>
             </ScrollView>
 
@@ -255,52 +276,51 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
 
 const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: '#FAF7F2' },
-    scrollContent: { flexGrow: 1, justifyContent: 'center', padding: 40, paddingTop: 60 },
+    scrollContent: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 36, paddingTop: 28, paddingBottom: 24 },
     card: { width: '100%', maxWidth: 400, alignSelf: 'center' },
     title: { fontSize: 27, fontWeight: 'bold', color: '#292524' },
-    subtitleRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 5,
-        marginTop: 3,
-    },
-    subtitle: { fontSize: 12, fontWeight: '500', color: '#78716C' },
     inputContainer: { paddingVertical: 4 },
-    input: { backgroundColor: '#F5F0E8', padding: 16, borderRadius: 8, fontSize: 16, borderWidth: 1, borderColor: '#D4A574', color: '#292524' },
-    mt2: { marginTop: 8 },
+    inputLabel: { fontSize: 13, fontWeight: '600', color: '#78350F', marginBottom: 4 },
+    input: { backgroundColor: '#F5F0E8', paddingHorizontal: 14, paddingVertical: 12, borderRadius: 8, fontSize: 16, borderWidth: 1, borderColor: '#D4A574', color: '#292524' },
+    mt2: { marginTop: 6 },
     headerRow: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 14,
-        marginBottom: 20,
+        justifyContent: 'space-between',
+        gap: 12,
+        marginBottom: 18,
     },
-    headerTextCol: {
+    titleRow: {
         flex: 1,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 3,
     },
-    mt5: { marginTop: 20 },
-    primaryButton: { backgroundColor: '#78350F', padding: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center', elevation: 2 },
+    mt5: { marginTop: 14 },
+    primaryButton: { backgroundColor: '#78350F', paddingVertical: 14, paddingHorizontal: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center', elevation: 2 },
     primaryButtonText: { color: '#fff', fontSize: 16, fontWeight: 'bold' },
     switchAuthRow: {
         flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'flex-start',
+        alignItems: 'end',
+        justifyContent: 'center',
         gap: 6,
-        marginTop: 8,
+        marginTop: 5,
     },
     secondaryText: {
         color: '#78716C',
-        fontSize: 14,
+        fontSize: 11,
     },
     secondaryLinkText: {
         color: '#78350F',
-        fontSize: 14,
+        opacity: 0.8,
+        fontSize: 11,
         fontWeight: 'bold',
         textDecorationLine: 'underline',
     },
-    separator: { flexDirection: 'row', alignItems: 'center', marginVertical: 5 },
+    separator: { flexDirection: 'row', alignItems: 'center', marginTop: 20 },
     separatorLine: { flex: 1, height: 1, backgroundColor: '#D4A574' },
     separatorText: { marginHorizontal: 12, color: '#78716C', fontSize: 14 },
-    googleButton: { padding: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff', borderWidth: 1, borderColor: '#D4A574', elevation: 1 },
+    googleButton: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff', borderWidth: 1, borderColor: '#D4A574', elevation: 1 },
     googleButtonContent: { flexDirection: 'row', alignItems: 'center' },
     googleIcon: { fontSize: 20, fontWeight: 'bold', color: '#4285F4', marginRight: 10 },
     googleButtonText: { color: '#292524', fontSize: 16, fontWeight: '600' },

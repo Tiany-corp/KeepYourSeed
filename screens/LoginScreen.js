@@ -83,6 +83,7 @@ export default function LoginScreen({ onSwitchToSignUp, onGoBack }) {
                     </View>
 
                     <View style={styles.inputContainer}>
+                        <Text style={styles.inputLabel}>Email</Text>
                         <TextInput
                             onChangeText={(text) => setEmail(text)}
                             value={email}
@@ -94,12 +95,13 @@ export default function LoginScreen({ onSwitchToSignUp, onGoBack }) {
                     </View>
 
                     <View style={[styles.inputContainer, styles.mt2]}>
+                        <Text style={styles.inputLabel}>Mot de passe</Text>
                         <View style={{ position: 'relative' }}>
                             <TextInput
                                 onChangeText={(text) => setPassword(text)}
                                 value={password}
                                 secureTextEntry={!showPassword}
-                                placeholder="Mot de passe"
+                                placeholder="••••••••"
                                 autoCapitalize={'none'}
                                 style={[styles.input, { paddingRight: 50 }]}
                                 placeholderTextColor="#999"
@@ -111,16 +113,6 @@ export default function LoginScreen({ onSwitchToSignUp, onGoBack }) {
                                 {showPassword ? <EyeOff size={20} color="#A8A29E" /> : <Eye size={20} color="#A8A29E" />}
                             </TouchableOpacity>
                         </View>
-                    </View>
-
-                    <View style={styles.switchAuthRow}>
-                        <Text style={styles.secondaryText}>Pas encore de compte ?</Text>
-                        <TouchableOpacity
-                            onPress={onSwitchToSignUp}
-                            disabled={isBusy}
-                        >
-                            <Text style={styles.secondaryLinkText}>Inscris-toi !</Text>
-                        </TouchableOpacity>
                     </View>
 
                     <View style={[styles.inputContainer, styles.mt5]}>
@@ -160,6 +152,16 @@ export default function LoginScreen({ onSwitchToSignUp, onGoBack }) {
                                     <Text style={styles.googleButtonText}>Connexion avec Google</Text>
                                 </View>
                             )}
+                        </TouchableOpacity>
+                    </View>
+
+                    <View style={styles.switchAuthRow}>
+                        <Text style={styles.secondaryText}>Pas encore de compte ?</Text>
+                        <TouchableOpacity
+                            onPress={onSwitchToSignUp}
+                            disabled={isBusy}
+                        >
+                            <Text style={styles.secondaryLinkText}>Inscris-toi !</Text>
                         </TouchableOpacity>
                     </View>
 
@@ -204,9 +206,16 @@ const styles = StyleSheet.create({
     inputContainer: {
         paddingVertical: 4,
     },
+    inputLabel: {
+        fontSize: 13,
+        fontWeight: '600',
+        color: '#78350F',
+        marginBottom: 4,
+    },
     input: {
         backgroundColor: '#F5F0E8', // seed-card
-        padding: 16,
+        paddingHorizontal: 14,
+        paddingVertical: 12,
         borderRadius: 8,
         fontSize: 16,
         borderWidth: 1,
@@ -214,14 +223,15 @@ const styles = StyleSheet.create({
         color: '#292524',
     },
     mt2: {
-        marginTop: 8,
+        marginTop: 6,
     },
     mt5: {
-        marginTop: 20,
+        marginTop: 14,
     },
     primaryButton: {
         backgroundColor: '#78350F', // seed-primary
-        padding: 16,
+        paddingVertical: 14,
+        paddingHorizontal: 16,
         borderRadius: 8,
         alignItems: 'center',
         justifyContent: 'center',
@@ -239,9 +249,9 @@ const styles = StyleSheet.create({
     switchAuthRow: {
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'flex-start',
+        justifyContent: 'center',
         gap: 6,
-        marginTop: 8,
+        marginTop: 16,
     },
     secondaryText: {
         color: '#78716C', // seed-muted
@@ -256,7 +266,7 @@ const styles = StyleSheet.create({
     separator: {
         flexDirection: 'row',
         alignItems: 'center',
-        marginVertical: 20,
+        marginVertical: 12,
     },
     separatorLine: {
         flex: 1,
@@ -269,7 +279,8 @@ const styles = StyleSheet.create({
         fontSize: 14,
     },
     googleButton: {
-        padding: 16,
+        paddingVertical: 14,
+        paddingHorizontal: 16,
         borderRadius: 8,
         alignItems: 'center',
         justifyContent: 'center',

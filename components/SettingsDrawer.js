@@ -590,7 +590,7 @@ export default function SettingsDrawer({ visible, onClose, session, onDataCleare
                     activeOpacity={0.8}
                 >
                     <Logo size={36} style={styles.footerLogo} variant="brand" />
-                    <Text style={styles.footerText}>KeepYourSeed v1.0</Text>
+                    <Text style={styles.footerText}>KeepYourSeed v1.0.0</Text>
                 </TouchableOpacity>
             </Animated.View>
 
