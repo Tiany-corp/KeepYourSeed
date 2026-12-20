@@ -19,14 +19,26 @@ const ACCOUNT_PERKS = [
     {
         icon: Cloud,
         color: '#78350F',
-        bold: 'Sauvegarde en ligne',
-        rest: "Jusqu'à environ 30 audios d'1 min récupé si tu perds ou changes de téléphone.",
+        bold: 'Taille de la sauvegarde',
+        rest: "L'espace de la sauvegarde en ligne est de 30 Mo. Cela représente environ 30 audios d'1 min.",
     },
     {
         icon: ShieldCheck,
         color: '#D97706',
-        bold: 'Zéro perte',
-        rest: 'Tes enregistrements déjà faits sont conservés et sauvegardés automatiquement.',
+        bold: 'Contrôle de ta sauvegarde',
+        rest: 'Par défaut, tes audios sont enregistré uniquement sur ton appareil. Ils sont sauvegardés sur ton compte uniquement lorsque tu actives la "Sauvegarde Auto."',
+    },
+    {
+        icon: RefreshCcw,
+        color: '#15803d',
+        bold: 'Synchronisation automatique',
+        rest: 'Tu rentrouveras tous tes audios et étiquettes personnalisées sauvegardés dès ta prochaine connexion sur un nouvel appareil.',
+    },
+    {
+        icon: Trash2,
+        color: '#B91C1C',
+        bold: 'Suppression en un clic',
+        rest: 'Tu peux supprimer toutes tes données en lignes à tous moment en supprimant ton compte. Tout des audios présent sur ton appareil resteront intact.',
     },
 ];
 
@@ -345,14 +357,11 @@ export default function SettingsDrawer({ visible, onClose, session, onDataCleare
                             <UserPlus size={26} color="#78350F" strokeWidth={1.8} />
                         </View>
                         <Text style={styles.notConnectedText}>
-                            Crée un compte gratuit pour retrouver
+                            Crée un compte gratuit pour retrouver tes pensées n'importe où.
+                            <View style={styles.info}>
+                                <Info size={14} color="#78350F" strokeWidth={2} />
+                            </View>
                         </Text>
-                        <View style={styles.notConnectedBottomRow}>
-                            <Text style={styles.notConnectedText}>
-                                tes pensées n'importe où.
-                            </Text>
-                            <Info size={15} color="#78350F" strokeWidth={2} />
-                        </View>
                     </TouchableOpacity>
                 )}
 
@@ -731,12 +740,12 @@ const styles = StyleSheet.create({
     footer: { padding: 20, borderTopWidth: 1, borderTopColor: '#D4A574', alignItems: 'center' },
     footerLogo: { marginBottom: 6 },
     footerText: { fontSize: 12, color: '#78716C' },
-    notConnectedText: { fontSize: 13, color: '#78716C', textAlign: 'center', lineHeight: 19 },
-    notConnectedBottomRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 5,
+    notConnectedText: { fontSize: 13, color: '#78716C', textAlign: 'center', lineHeight: 20, paddingBottom: 3 },
+    info: {
+        width: 19,
+        height: 16,
+        paddingLeft: 3,
+        justifyContent: 'flex-end',
     },
     guestAvatar: {
         width: 64,
@@ -942,8 +951,8 @@ const styles = StyleSheet.create({
     },
     perksBox: {
         width: '100%',
-        gap: 18,
-        marginBottom: 28,
+        gap: 14,
+        marginBottom: 24,
     },
     perkRow: {
         flexDirection: 'row',

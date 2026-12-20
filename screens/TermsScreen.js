@@ -28,7 +28,7 @@ export default function TermsScreen({ onBack }) {
                         <Text style={styles.sectionTitle}>1. Objet du Service</Text>
                     </View>
                     <Text style={styles.text}>
-                        Keep Your Seeds est une plateforme de sauvegarde de pensées sous forme d'audios appelé "Seeds". Ces Seeds ont pour vocation d'être vivantes : elles se développe en toi au fil des réécoutes et des ajouts de nouvelles pensées liés.
+                        Keep Your Seeds est une appli de sauvegarde de pensées sous forme d'audios appelé "Seeds". Ces Seeds ont pour vocation d'être vivantes : elles se développent en toi au fil des réécoutes et d'ajouts de nouvelles pensées liées.
                     </Text>
                 </View>
 
@@ -38,7 +38,7 @@ export default function TermsScreen({ onBack }) {
                         <Text style={styles.sectionTitle}>2. Confidentialité & Données</Text>
                     </View>
                     <Text style={styles.text}>
-                        Vos audios sont privés. Seul le propriétaire d'un compte peut accéder à ses propres enregistrements. Nous ne vendons ou consultons jamais vos données.
+                        Vos audios sont privés. Seul le propriétaire d'un compte peut accéder à ses propres enregistrements. Nous ne vendons ni ne consultons jamais vos données.
                     </Text>
                 </View>
 
