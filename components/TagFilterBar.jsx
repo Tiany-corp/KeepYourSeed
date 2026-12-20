@@ -8,10 +8,11 @@ import {
     Pressable,
     Animated,
     ScrollView,
-    TouchableWithoutFeedback,
     TextInput,
     Alert,
-    Platform
+    Platform,
+    LayoutAnimation,
+    UIManager
 } from 'react-native';
 import { Check, Search, X, Plus, Edit2, Trash2, Sparkles, ListFilter, ListPlus, ListCheck, ListIndentIncrease } from 'lucide-react-native';
 import {
@@ -21,6 +22,14 @@ import {
     loadCustomTagsCache,
     CUSTOM_TAG_EMOJIS
 } from '../utils/tags';
+
+if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
+    UIManager.setLayoutAnimationEnabledExperimental(true);
+}
+
+const animateTagLayout = () => {
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+};
 
 /**
  * Barre de filtrage avec un bouton déroulant (dropdown) pour sélectionner un thème.
@@ -146,12 +155,15 @@ const TagFilterBar = React.memo(({ availableTags, selectedTag, onSelectTag, onSe
 
         setNewLabel('');
         setNewEmoji('🔥');
+        animateTagLayout();
         setShowNewForm(false);
         if (onTagsUpdated) onTagsUpdated();
     };
 
     // Début édition
     const handleStartEdit = (tag) => {
+        animateTagLayout();
+        setShowNewForm(false);
         setEditingTagId(tag.id);
         setEditLabel(tag.label);
         setEditEmoji(tag.emoji);
@@ -172,6 +184,7 @@ const TagFilterBar = React.memo(({ availableTags, selectedTag, onSelectTag, onSe
         setCustomTags(updated);
         await persistCustomTags(updated);
         await loadCustomTagsCache();
+        animateTagLayout();
         setEditingTagId(null);
         if (onTagsUpdated) onTagsUpdated();
     };
@@ -230,10 +243,9 @@ const TagFilterBar = React.memo(({ availableTags, selectedTag, onSelectTag, onSe
                 statusBarTranslucent={true}
                 onRequestClose={handleRequestClose}
             >
-                <TouchableWithoutFeedback onPress={handleRequestClose}>
-                    <Animated.View style={[styles.modalOverlay, { opacity: fadeAnim }]}>
-                        <TouchableWithoutFeedback>
-                            <Animated.View style={[styles.modalContent, { transform: [{ translateY: slideAnim }] }]}>
+                <Animated.View style={[styles.modalOverlay, { opacity: fadeAnim }]}>
+                    <Pressable style={StyleSheet.absoluteFill} onPress={handleRequestClose} />
+                    <Animated.View style={[styles.modalContent, { transform: [{ translateY: slideAnim }] }]}>
                                 {/* Header */}
                                 <View style={styles.header}>
                                     <Text style={styles.modalTitle}>
@@ -250,18 +262,18 @@ const TagFilterBar = React.memo(({ availableTags, selectedTag, onSelectTag, onSe
                                                 <ListIndentIncrease size={13} color="#78350F" style={{ marginRight: 4 }} />
                                             )}
                                             <Text style={[styles.manageBtnText, isManaging && styles.manageBtnTextActive]}>
-                                                {isManaging ? 'Retour' : 'Gérer'}
+                                                {isManaging ? 'Filtres' : 'Gérer'}
                                             </Text>
                                         </TouchableOpacity>
-                                        <TouchableOpacity onPress={handleRequestClose} style={styles.closeBtn}>
-                                            <X size={22} color="#78716C" />
-                                        </TouchableOpacity>
+
                                     </View>
+
+
                                 </View>
 
                                 {/* CONTENU DU MODE GESTION */}
                                 {isManaging ? (
-                                    <ScrollView style={styles.list} showsVerticalScrollIndicator={false}>
+                                    <ScrollView style={styles.list} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
                                         {/* SECTION 1 : Tags anciens détectés sans émoji */}
                                         {orphanTags.length > 0 && (
                                             <View style={styles.orphanBox}>
@@ -296,18 +308,11 @@ const TagFilterBar = React.memo(({ availableTags, selectedTag, onSelectTag, onSe
                                             <Text style={styles.manageSectionTitle}>
                                                 Mes étiquettes ({customTags.length})
                                             </Text>
-                                            <TouchableOpacity
-                                                style={styles.newTagToggleBtn}
-                                                onPress={() => setShowNewForm(!showNewForm)}
-                                            >
-                                                <Plus size={14} color="#78350F" style={{ marginRight: 4 }} />
-                                                <Text style={styles.newTagToggleText}>Nouveau</Text>
-                                            </TouchableOpacity>
                                         </View>
 
-                                        {/* Formulaire ajout nouveau tag */}
-                                        {showNewForm && (
-                                            <View style={styles.formCard}>
+                                        {/* Premier élément : bouton ou formulaire de création */}
+                                        {showNewForm ? (
+                                            <View style={[styles.formCard, styles.formCardDashed]}>
                                                 <View style={styles.formInputRow}>
                                                     <View style={styles.formEmojiBadge}>
                                                         <Text style={{ fontSize: 20 }}>{newEmoji}</Text>
@@ -316,9 +321,10 @@ const TagFilterBar = React.memo(({ availableTags, selectedTag, onSelectTag, onSe
                                                         style={styles.formTextInput}
                                                         value={newLabel}
                                                         onChangeText={setNewLabel}
-                                                        placeholder="Nom (ex: Sport, Voyage...)"
+                                                        placeholder="Nom de l'étiquette..."
                                                         placeholderTextColor="#A8A29E"
                                                         maxLength={30}
+                                                        autoFocus
                                                     />
                                                     <TouchableOpacity
                                                         style={[styles.formSaveBtn, !newLabel.trim() && { opacity: 0.4 }]}
@@ -326,6 +332,16 @@ const TagFilterBar = React.memo(({ availableTags, selectedTag, onSelectTag, onSe
                                                         disabled={!newLabel.trim()}
                                                     >
                                                         <Check size={16} color="#FFFFFF" strokeWidth={2.5} />
+                                                    </TouchableOpacity>
+                                                    <TouchableOpacity
+                                                        style={styles.formCancelBtn}
+                                                        onPress={() => {
+                                                            animateTagLayout();
+                                                            setShowNewForm(false);
+                                                            setNewLabel('');
+                                                        }}
+                                                    >
+                                                        <X size={16} color="#78716C" />
                                                     </TouchableOpacity>
                                                 </View>
                                                 <View style={styles.formEmojiGrid}>
@@ -340,6 +356,21 @@ const TagFilterBar = React.memo(({ availableTags, selectedTag, onSelectTag, onSe
                                                     ))}
                                                 </View>
                                             </View>
+                                        ) : (
+                                            <TouchableOpacity
+                                                style={styles.newTagRow}
+                                                onPress={() => {
+                                                    animateTagLayout();
+                                                    setEditingTagId(null);
+                                                    setShowNewForm(true);
+                                                }}
+                                                activeOpacity={0.75}
+                                            >
+                                                <View style={styles.newTagRowIcon}>
+                                                    <Plus size={16} color="#78350F" strokeWidth={2.5} />
+                                                </View>
+                                                <Text style={styles.newTagRowText}>Nouvelle étiquette</Text>
+                                            </TouchableOpacity>
                                         )}
 
                                         {/* Liste des tags custom */}
@@ -373,7 +404,10 @@ const TagFilterBar = React.memo(({ availableTags, selectedTag, onSelectTag, onSe
                                                             </TouchableOpacity>
                                                             <TouchableOpacity
                                                                 style={styles.formCancelBtn}
-                                                                onPress={() => setEditingTagId(null)}
+                                                                onPress={() => {
+                                                                    animateTagLayout();
+                                                                    setEditingTagId(null);
+                                                                }}
                                                             >
                                                                 <X size={16} color="#78716C" />
                                                             </TouchableOpacity>
@@ -469,9 +503,7 @@ const TagFilterBar = React.memo(({ availableTags, selectedTag, onSelectTag, onSe
                                     </TouchableOpacity>
                                 )}
                             </Animated.View>
-                        </TouchableWithoutFeedback>
-                    </Animated.View>
-                </TouchableWithoutFeedback>
+                </Animated.View>
             </Modal>
         </View>
     );
@@ -692,28 +724,44 @@ const styles = StyleSheet.create({
         textTransform: 'uppercase',
         letterSpacing: 0.5,
     },
-    newTagToggleBtn: {
+    newTagRow: {
+        backgroundColor: '#F3E6D5',
+        borderRadius: 12,
+        padding: 12,
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#F5F0E8',
-        paddingHorizontal: 10,
-        paddingVertical: 4,
-        borderRadius: 12,
+        gap: 8,
+        marginBottom: 8,
         borderWidth: 1,
+        borderStyle: 'dashed',
         borderColor: '#D4A574',
     },
-    newTagToggleText: {
-        fontSize: 12,
+    newTagRowIcon: {
+        width: 36,
+        height: 36,
+        borderRadius: 10,
+        backgroundColor: '#FAF7F2',
+        borderWidth: 1,
+        borderColor: '#D4A574',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    newTagRowText: {
+        fontSize: 14,
         fontWeight: '600',
         color: '#78350F',
     },
     formCard: {
         backgroundColor: '#FFFFFF',
-        borderRadius: 14,
+        borderRadius: 12,
         padding: 12,
         borderWidth: 1,
         borderColor: '#D4A574',
-        marginBottom: 12,
+        marginBottom: 8,
+    },
+    formCardDashed: {
+        backgroundColor: '#F3E6D5',
+        borderStyle: 'dashed',
     },
     formInputRow: {
         flexDirection: 'row',
@@ -722,8 +770,8 @@ const styles = StyleSheet.create({
         marginBottom: 10,
     },
     formEmojiBadge: {
-        width: 38,
-        height: 38,
+        width: 36,
+        height: 36,
         borderRadius: 10,
         backgroundColor: '#F5F0E8',
         borderWidth: 1,
@@ -778,7 +826,8 @@ const styles = StyleSheet.create({
     },
     formEmojiBtnActive: {
         borderColor: '#78350F',
-        backgroundColor: '#FEF3C7',
+        borderWidth: 1.5,
+        backgroundColor: '#FFFFFF',
     },
     emptyCustomText: {
         fontSize: 13,
