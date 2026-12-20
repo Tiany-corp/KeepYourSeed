@@ -72,7 +72,14 @@ export default function AccountBenefitsModal({
                     <View style={styles.headerRow}>
 
                         <View style={styles.headerTextCol}>
-                            <Text style={styles.title}>Avantages d'un compte</Text>
+                            <Text
+                                style={styles.title}
+                                numberOfLines={1}
+                                adjustsFontSizeToFit
+                                minimumFontScale={0.85}
+                            >
+                                Avantages d'un compte
+                            </Text>
                             <Text style={styles.subtitle}>Sauvegarde Cloud • 30 Mo inclus</Text>
                         </View>
 
@@ -174,7 +181,6 @@ const styles = StyleSheet.create({
         fontSize: 18,
         fontWeight: 'bold',
         color: '#292524',
-        wrap : nowrap
     },
     subtitle: {
         fontSize: 12,

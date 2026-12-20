@@ -133,11 +133,11 @@ export default function LoginScreen({ onSwitchToSignUp, onGoBack }) {
                     </View>
 
                     {/* Apple Button (iOS uniquement) */}
-                <View style={styles.inputContainer}>
-                    <AppleSignInButton onPress={handleAppleSignIn} disabled={isBusy} />
-                </View>
+                    <View style={styles.inputContainer}>
+                        <AppleSignInButton onPress={handleAppleSignIn} disabled={isBusy} />
+                    </View>
 
-                {/* Google Button */}
+                    {/* Google Button */}
                     <View style={styles.inputContainer}>
                         <TouchableOpacity
                             style={styles.googleButton}
@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
         fontSize: 14,
     },
     googleButton: {
-        paddingVertical: 14,
+        paddingVertical: 10,
         paddingHorizontal: 16,
         borderRadius: 8,
         alignItems: 'center',

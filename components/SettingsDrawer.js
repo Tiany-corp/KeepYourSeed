@@ -687,7 +687,7 @@ const styles = StyleSheet.create({
         marginBottom: 12,
     },
     guestHint: { fontSize: 14, color: '#A8A29E', textAlign: 'center', paddingHorizontal: 20, paddingVertical: 24, lineHeight: 20, fontStyle: 'italic' },
-    authButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: '#78350F', marginHorizontal: 20, marginBottom: 12, paddingVertical: 14, borderRadius: 12 },
+    authButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: '#78350F', marginHorizontal: 20, marginBottom: 12, paddingVertical: 10, borderRadius: 12 },
     authButtonText: { fontSize: 16, fontWeight: '600', color: '#FFFFFF' },
     authButtonOutline: { backgroundColor: 'transparent', borderWidth: 1.5, borderColor: '#78350F' },
     authButtonOutlineText: { fontSize: 16, fontWeight: '600', color: '#78350F' },
