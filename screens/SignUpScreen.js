@@ -6,7 +6,8 @@ import { signInWithApple } from '../services/appleAuth';
 import AppleSignInButton from '../components/AppleSignInButton';
 import Logo from '../components/Logo';
 import GuestModeBanner from '../components/GuestModeBanner';
-import { Check, Eye, EyeOff } from 'lucide-react-native';
+import AccountBenefitsModal from '../components/AccountBenefitsModal';
+import { Check, Eye, EyeOff, Info } from 'lucide-react-native';
 
 export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack }) {
     const [email, setEmail] = useState('');
@@ -18,6 +19,7 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
     const [acceptedTerms, setAcceptedTerms] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [showBenefitsModal, setShowBenefitsModal] = useState(false);
     const isBusy = loading || googleLoading || appleLoading;
 
     async function signUpWithEmail() {
@@ -92,8 +94,19 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
             <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
                 <View style={styles.card}>
                     <View style={styles.headerRow}>
-                        <Text style={styles.title}>S'inscrire</Text>
-                        <Logo size={60} variant="brand" />
+                        <View style={styles.headerTextCol}>
+                            <Text style={styles.title}>Créer un compte</Text>
+                            <TouchableOpacity
+                                style={styles.subtitleRow}
+                                onPress={() => setShowBenefitsModal(true)}
+                                activeOpacity={0.7}
+                                hitSlop={{ top: 8, bottom: 8, left: 4, right: 10 }}
+                            >
+                                <Text style={styles.subtitle}>Gratuit • Avantages Seeder+</Text>
+                                <Info size={14} color="#78350F" strokeWidth={2} />
+                            </TouchableOpacity>
+                        </View>
+                        <Logo size={42} variant="brand" />
                     </View>
 
                     <View style={styles.inputContainer}>
@@ -163,7 +176,7 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                             onPress={signUpWithEmail}
                             disabled={isBusy}
                         >
-                            {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>S'inscrire*</Text>}
+                            {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>Créer mon compte*</Text>}
                         </TouchableOpacity>
                     </View>
 
@@ -189,7 +202,7 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                             ) : (
                                 <View style={styles.googleButtonContent}>
                                     <Text style={styles.googleIcon}>G</Text>
-                                    <Text style={styles.googleButtonText}>S'inscrire avec Google*</Text>
+                                    <Text style={styles.googleButtonText}>Créer via Google*</Text>
                                 </View>
                             )}
                         </TouchableOpacity>
@@ -230,6 +243,12 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
             {onGoBack && (
                 <GuestModeBanner onPress={onGoBack} disabled={loading || googleLoading} />
             )}
+
+            <AccountBenefitsModal
+                visible={showBenefitsModal}
+                onClose={() => setShowBenefitsModal(false)}
+                showCreateButton={false}
+            />
         </KeyboardAvoidingView>
     );
 }
@@ -238,16 +257,25 @@ const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: '#FAF7F2' },
     scrollContent: { flexGrow: 1, justifyContent: 'center', padding: 40, paddingTop: 60 },
     card: { width: '100%', maxWidth: 400, alignSelf: 'center' },
-    title: { fontSize: 30, fontWeight: 'bold', color: '#292524' },
+    title: { fontSize: 27, fontWeight: 'bold', color: '#292524' },
+    subtitleRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 5,
+        marginTop: 3,
+    },
+    subtitle: { fontSize: 12, fontWeight: '500', color: '#78716C' },
     inputContainer: { paddingVertical: 4 },
     input: { backgroundColor: '#F5F0E8', padding: 16, borderRadius: 8, fontSize: 16, borderWidth: 1, borderColor: '#D4A574', color: '#292524' },
     mt2: { marginTop: 8 },
     headerRow: {
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'center',
-        gap: 12,
+        gap: 14,
         marginBottom: 20,
+    },
+    headerTextCol: {
+        flex: 1,
     },
     mt5: { marginTop: 20 },
     primaryButton: { backgroundColor: '#78350F', padding: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center', elevation: 2 },

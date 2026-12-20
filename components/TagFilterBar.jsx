@@ -1,25 +1,25 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { 
-    StyleSheet, 
-    View, 
-    Text, 
-    TouchableOpacity, 
-    Modal, 
-    Pressable, 
-    Animated, 
-    ScrollView, 
+import {
+    StyleSheet,
+    View,
+    Text,
+    TouchableOpacity,
+    Modal,
+    Pressable,
+    Animated,
+    ScrollView,
     TouchableWithoutFeedback,
     TextInput,
     Alert,
     Platform
 } from 'react-native';
-import { Filter, Check, Search, X, Settings, Plus, Edit2, Trash2, Sparkles, Tag } from 'lucide-react-native';
-import { 
-    AVAILABLE_TAGS, 
-    loadCustomTags, 
-    persistCustomTags, 
+import { Check, Search, X, Plus, Edit2, Trash2, Sparkles, ListFilter, ListPlus, ListCheck, ListIndentIncrease } from 'lucide-react-native';
+import {
+    AVAILABLE_TAGS,
+    loadCustomTags,
+    persistCustomTags,
     loadCustomTagsCache,
-    CUSTOM_TAG_EMOJIS 
+    CUSTOM_TAG_EMOJIS
 } from '../utils/tags';
 
 /**
@@ -44,9 +44,9 @@ const TagFilterBar = React.memo(({ availableTags, selectedTag, onSelectTag, onSe
 
     const hasTags = availableTags && availableTags.length > 0;
     const selectedTagObject = selectedTag && hasTags ? availableTags.find(t => t.id === selectedTag) : null;
-    
+
     const isMessages = selectedTag === '_messages_';
-    const buttonText = isMessages ? '📬 Messages reçus' : (selectedTagObject ? `${selectedTagObject.emoji} ${selectedTagObject.label}` : 'Filtrer');
+    const buttonText = isMessages ? '📬 Messages reçus' : (selectedTagObject ? `${selectedTagObject.emoji} ${selectedTagObject.label}` : '');
 
     const fadeAnim = useRef(new Animated.Value(0)).current;
     const slideAnim = useRef(new Animated.Value(300)).current;
@@ -199,11 +199,12 @@ const TagFilterBar = React.memo(({ availableTags, selectedTag, onSelectTag, onSe
 
     return (
         <View style={styles.filterContainer}>
-            <Text style={styles.historyTitle}>Historique</Text>
+            <Text style={styles.historyTitle}>Pensées gardées :</Text>
 
             <View style={styles.actionsContainer}>
-                <TouchableOpacity onPress={onSearchPress} style={styles.searchButton}>
-                    <Search size={16} color="#78350F" />
+                <TouchableOpacity onPress={onSearchPress} style={styles.searchButton} activeOpacity={0.75}>
+                    <Search size={15} color="#78350F" />
+                    <Text style={styles.searchButtonText} numberOfLines={1}>Rechercher...</Text>
                 </TouchableOpacity>
 
                 {hasTags && (
@@ -211,8 +212,13 @@ const TagFilterBar = React.memo(({ availableTags, selectedTag, onSelectTag, onSe
                         style={styles.dropdownButton}
                         onPress={() => setModalVisible(true)}
                     >
-                        <Text style={styles.dropdownButtonText}>{buttonText}</Text>
-                        <Filter size={14} color="#78350F" style={styles.dropdownIcon} />
+                        {buttonText ? (
+                            <Text style={styles.dropdownButtonText} numberOfLines={1}>
+                                {buttonText}
+                            </Text>
+                        ) : (
+                            <ListFilter size={15} style={styles.dropdownButtonText} />
+                        )}
                     </TouchableOpacity>
                 )}
             </View>
@@ -238,9 +244,13 @@ const TagFilterBar = React.memo(({ availableTags, selectedTag, onSelectTag, onSe
                                             style={[styles.manageBtn, isManaging && styles.manageBtnActive]}
                                             onPress={() => setIsManaging(!isManaging)}
                                         >
-                                            <Settings size={13} color={isManaging ? '#FFFFFF' : '#78350F'} style={{ marginRight: 4 }} />
+                                            {isManaging ? (
+                                                <ListCheck size={13} color="#FFFFFF" style={{ marginRight: 4 }} />
+                                            ) : (
+                                                <ListIndentIncrease size={13} color="#78350F" style={{ marginRight: 4 }} />
+                                            )}
                                             <Text style={[styles.manageBtnText, isManaging && styles.manageBtnTextActive]}>
-                                                {isManaging ? 'Filtre' : 'Gérer'}
+                                                {isManaging ? 'Retour' : 'Gérer'}
                                             </Text>
                                         </TouchableOpacity>
                                         <TouchableOpacity onPress={handleRequestClose} style={styles.closeBtn}>
@@ -473,31 +483,35 @@ const styles = StyleSheet.create({
     filterContainer: {
         backgroundColor: 'transparent',
         paddingVertical: 10,
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
     },
     historyTitle: {
-        fontSize: 14,
-        fontWeight: 'bold',
+        fontSize: 19,
+        fontWeight: '500',
         color: '#78350F', // Marron principal de l'app
-        textTransform: 'uppercase',
         letterSpacing: 0.5,
+        marginBottom: 10,
     },
     searchButton: {
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: '#F5F0E8',
-        width: 32,
-        height: 32,
-        borderRadius: 16,
-        borderWidth: 1,
-        borderColor: '#D4A574',
-        marginRight: 8,
-    },
-    actionsContainer: {
+        flex: 1,
         flexDirection: 'row',
         alignItems: 'center',
+        gap: 8,
+        backgroundColor: '#F5F0E8',
+        paddingHorizontal: 14,
+        paddingVertical: 8,
+        borderRadius: 20,
+        borderWidth: 1,
+        borderColor: '#D4A574',
+    },
+    searchButtonText: {
+        fontSize: 13,
+        color: '#78716C',
+    },
+    actionsContainer: {
+        width: '100%',
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
     },
     dropdownButton: {
         flexDirection: 'row',
@@ -513,7 +527,7 @@ const styles = StyleSheet.create({
         fontSize: 13,
         fontWeight: '500',
         color: '#78350F',
-        marginRight: 6,
+        marginRight: 0,
     },
     dropdownIcon: {
         marginTop: 1,

@@ -496,9 +496,9 @@ export default function HistoryScreen() {
                 {/* Pensées Souvenirs */}
                 {notes.length > 0 && (
                     <View style={styles.dailyMemoryHeaderRow}>
-                        <Text style={[styles.dailyMemoryHeaderTitle, { marginTop: 0, marginBottom: 0 }]}>Pensée souvenir</Text>
+                        <Text style={[styles.dailyMemoryHeaderTitle, { marginTop: 0, marginBottom: 0 }]}>Pensée du jour :</Text>
                         <TouchableOpacity style={styles.dailyMemorySettingsBtn} onPress={() => setPrefModalVisible(true)}>
-                            <Settings size={18} color="#D97706" />
+                            <Settings size={15} color="#D97706" />
                         </TouchableOpacity>
                     </View>
                 )}
@@ -757,10 +757,9 @@ const styles = StyleSheet.create({
         color: '#78716C',
     },
     dailyMemoryHeaderTitle: {
-        fontSize: 14,
-        fontWeight: 'bold',
+        fontSize: 19,
+        fontWeight: '500',
         color: '#D97706',
-        textTransform: 'uppercase',
         letterSpacing: 0.5,
         marginBottom: 8,
         marginTop: 10,
@@ -776,6 +775,13 @@ const styles = StyleSheet.create({
         marginBottom: 8,
     },
     dailyMemorySettingsBtn: {
-        padding: 4,
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#F5F0E8',
+        paddingHorizontal: 14,
+        paddingVertical: 8,
+        borderRadius: 20,
+        borderWidth: 1,
+        borderColor: '#F59E0B',
     },
 });

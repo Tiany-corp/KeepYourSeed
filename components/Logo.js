@@ -9,7 +9,7 @@ import Svg, { Path } from 'react-native-svg';
  * Props:
  *   size     — taille du composant (default 100)
  *   color    — couleur de la feuille (default vert olive #4D7C0F)
- *   variant  — 'solid' (rempli) ou 'outline' (contour uniquement)
+ *   variant  — 'brand' (rempli) ou 'outline' (contour uniquement)
  *   style    — style additionnel sur le conteneur
  */
 export default function Logo({ size = 100, color = '#4D7C0F', variant = 'solid', style = undefined }) {

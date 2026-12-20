@@ -1,6 +1,6 @@
 import React from 'react';
 import { Modal, Pressable, View, Text, TouchableOpacity, StyleSheet, Platform } from 'react-native';
-import { Cloud, ShieldCheck, RefreshCcw, Trash2, UserPlus } from 'lucide-react-native';
+import { Cloud, ShieldCheck, RefreshCcw, Trash2, X } from 'lucide-react-native';
 import Logo from './Logo';
 
 
@@ -60,6 +60,15 @@ export default function AccountBenefitsModal({
         >
             <Pressable style={styles.backdrop} onPress={onClose}>
                 <Pressable style={styles.card} onPress={(e) => e.stopPropagation()}>
+                    <TouchableOpacity
+                        style={styles.closeButton}
+                        onPress={onClose}
+                        activeOpacity={0.2}
+                        hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+                    >
+                        <X size={18} color="#A8A29E" strokeWidth={2} />
+                    </TouchableOpacity>
+
                     <View style={styles.headerRow}>
 
                         <View style={styles.headerTextCol}>
@@ -112,6 +121,10 @@ export default function AccountBenefitsModal({
                             </TouchableOpacity>
                         )}
                     </View>
+
+                    <Text style={styles.quickNote}>
+                        Prêt en moins d'1 min : juste une adresse mail et un mot de passe.
+                    </Text>
                 </Pressable>
             </Pressable>
         </Modal>
@@ -141,21 +154,18 @@ const styles = StyleSheet.create({
             web: { boxShadow: '0 4px 16px rgba(41, 37, 36, 0.2)' },
         }),
     },
+    closeButton: {
+        position: 'absolute',
+        top: 6,
+        right: 6,
+        padding: 1,
+        zIndex: 1,
+    },
     headerRow: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: 14,
-    },
-    headerAvatarCircle: {
-        width: 36,
-        height: 36,
-        borderRadius: 18,
-        backgroundColor: '#F5F0E8',
-        borderWidth: 1.5,
-        borderColor: '#D4A574',
-        borderStyle: 'dashed',
-        justifyContent: 'center',
-        alignItems: 'center',
+        paddingRight: 12,
     },
     headerTextCol: {
         flex: 1,
@@ -166,7 +176,7 @@ const styles = StyleSheet.create({
         color: '#292524',
     },
     subtitle: {
-        fontSize: 13,
+        fontSize: 12,
         fontWeight: '500',
         color: '#78716C',
         marginTop: 2,
@@ -181,6 +191,13 @@ const styles = StyleSheet.create({
         width: '100%',
         gap: 16,
         marginBottom: 24,
+    },
+    quickNote: {
+        fontSize: 11,
+        color: '#78716C',
+        textAlign: 'center',
+        lineHeight: 15,
+        marginTop: 15,
     },
     perkRow: {
         flexDirection: 'row',
