@@ -496,7 +496,7 @@ export default function HistoryScreen() {
                 {/* Pensées Souvenirs */}
                 {notes.length > 0 && (
                     <View style={styles.dailyMemoryHeaderRow}>
-                        <Text style={[styles.dailyMemoryHeaderTitle, { marginTop: 0, marginBottom: 0 }]}>Pensée du jour :</Text>
+                        <Text style={[styles.dailyMemoryHeaderTitle, { marginTop: 0, marginBottom: 0 }]}>Pensée du jour </Text>
                         <TouchableOpacity style={styles.dailyMemorySettingsBtn} onPress={() => setPrefModalVisible(true)}>
                             <Settings size={15} color="#D97706" />
                         </TouchableOpacity>

@@ -62,8 +62,8 @@ export default function SearchModal({
         setLoading(true);
         try {
             const allRecordings = await getRecordings();
-            
-            const activeRecordings = allRecordings.filter(r => 
+
+            const activeRecordings = allRecordings.filter(r =>
                 !r.deletedAt
             ).sort((a, b) => new Date(b.date) - new Date(a.date));
 
@@ -75,12 +75,12 @@ export default function SearchModal({
         }
     };
 
-    const filteredRecordings = recordings.filter(r => 
+    const filteredRecordings = recordings.filter(r =>
         (r.title || 'Sans titre').toLowerCase().includes(searchQuery.toLowerCase())
     );
 
     const renderItem = ({ item }) => (
-        <TouchableOpacity 
+        <TouchableOpacity
             style={styles.itemContainer}
             onPress={() => {
                 onSelectAudio(item);
@@ -104,43 +104,42 @@ export default function SearchModal({
             onRequestClose={handleClose}
         >
             <Animated.View style={[styles.modalOverlay, { opacity: fadeAnim }]}>
-                <KeyboardAvoidingView 
+                <KeyboardAvoidingView
                     style={{ flex: 1, justifyContent: 'flex-end' }}
                     behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 >
                     <Animated.View style={[styles.modalContent, { transform: [{ translateY: slideAnim }] }]}>
                         <View style={styles.header}>
-                            <Text style={styles.headerTitle}>Rechercher un audio</Text>
+                            <Text style={styles.headerTitle}>Rechercher une pensée</Text>
                             <TouchableOpacity onPress={handleClose} style={styles.closeBtn}>
-                            <X size={24} color="#78716C" />
-                        </TouchableOpacity>
-                    </View>
+                                <X size={24} color="#78716C" />
+                            </TouchableOpacity>
+                        </View>
 
-                    <Text style={styles.subtitle}>Retrouvez rapidement une pensée ou un enregistrement.</Text>
 
-                    <View style={styles.searchContainer}>
-                        <Search size={20} color="#A8A29E" style={styles.searchIcon} />
-                        <TextInput
-                            style={styles.searchInput}
-                            placeholder="Titre de l'audio..."
-                            placeholderTextColor="#A8A29E"
-                            value={searchQuery}
-                            onChangeText={setSearchQuery}
-                            autoFocus
+                        <View style={styles.searchContainer}>
+                            <Search size={20} color="#A8A29E" style={styles.searchIcon} />
+                            <TextInput
+                                style={styles.searchInput}
+                                placeholder="Titre de la pensée..."
+                                placeholderTextColor="#A8A29E"
+                                value={searchQuery}
+                                onChangeText={setSearchQuery}
+                                autoFocus
+                            />
+                        </View>
+
+                        <FlatList
+                            data={filteredRecordings}
+                            keyExtractor={item => item.id}
+                            renderItem={renderItem}
+                            contentContainerStyle={styles.listContent}
+                            ListEmptyComponent={
+                                <Text style={styles.emptyText}>
+                                    {loading ? "Chargement..." : "Aucun résultat trouvé."}
+                                </Text>
+                            }
                         />
-                    </View>
-
-                    <FlatList
-                        data={filteredRecordings}
-                        keyExtractor={item => item.id}
-                        renderItem={renderItem}
-                        contentContainerStyle={styles.listContent}
-                        ListEmptyComponent={
-                            <Text style={styles.emptyText}>
-                                {loading ? "Chargement..." : "Aucun résultat trouvé."}
-                            </Text>
-                        }
-                    />
                     </Animated.View>
                 </KeyboardAvoidingView>
             </Animated.View>
@@ -166,12 +165,11 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'center',
         paddingHorizontal: 20,
-        marginBottom: 8,
+        marginBottom: 20,
     },
     headerTitle: {
-        fontSize: 20,
-        fontWeight: 'bold',
-        color: '#292524',
+        fontSize: 19, fontWeight: '500',
+        color: '#78350F',
     },
     closeBtn: {
         padding: 4,

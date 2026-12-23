@@ -213,28 +213,38 @@ const TagFilterBar = React.memo(({ availableTags, selectedTag, onSelectTag, onSe
 
     return (
         <View style={styles.filterContainer}>
-            <Text style={styles.historyTitle}>Pensées gardées :</Text>
+            <View style={styles.headerActionsRow}>
+                <Text style={[styles.historyTitle, { marginBottom: 0 }]}>Pensées gardées</Text>
 
-            <View style={styles.actionsContainer}>
-                <TouchableOpacity onPress={onSearchPress} style={styles.searchButton} activeOpacity={0.75}>
-                    <Search size={15} color="#78350F" />
-                    <Text style={styles.searchButtonText} numberOfLines={1}>Rechercher...</Text>
-                </TouchableOpacity>
-
-                {hasTags && (
+                <View style={styles.segmentedActions}>
                     <TouchableOpacity
-                        style={styles.dropdownButton}
-                        onPress={() => setModalVisible(true)}
+                        onPress={onSearchPress}
+                        style={styles.miniSearchButton}
+                        activeOpacity={0.75}
                     >
-                        {buttonText ? (
-                            <Text style={styles.dropdownButtonText} numberOfLines={1}>
-                                {buttonText}
-                            </Text>
-                        ) : (
-                            <ListFilter size={15} style={styles.dropdownButtonText} />
-                        )}
+                        <Search size={15} color="#78350F" />
+                        <Text style={styles.miniSearchText} numberOfLines={1} ellipsizeMode="tail">Rechercher</Text>
                     </TouchableOpacity>
-                )}
+
+                    {hasTags && (
+                        <>
+                            <View style={styles.segmentedDivider} />
+                            <TouchableOpacity
+                                style={styles.segmentedFilterButton}
+                                onPress={() => setModalVisible(true)}
+                                activeOpacity={0.75}
+                            >
+                                {buttonText ? (
+                                    <Text style={styles.dropdownButtonText} numberOfLines={1} ellipsizeMode="tail">
+                                        {buttonText}
+                                    </Text>
+                                ) : (
+                                    <ListFilter size={15} color="#78350F" />
+                                )}
+                            </TouchableOpacity>
+                        </>
+                    )}
+                </View>
             </View>
 
             <Modal
@@ -527,14 +537,15 @@ const TagFilterBar = React.memo(({ availableTags, selectedTag, onSelectTag, onSe
 export default TagFilterBar;
 
 const styles = StyleSheet.create({
-    filterContainer: { backgroundColor: 'transparent', paddingVertical: 10 },
+    filterContainer: { backgroundColor: 'transparent', paddingTop: 10, paddingBottom: 8 },
+    headerActionsRow: { width: '100%', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     historyTitle: { fontSize: 19, fontWeight: '500', color: '#78350F', letterSpacing: 0.5, marginBottom: 10 }, // Marron principal de l'app
-    searchButton: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#F5F0E8', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20, borderWidth: 1, borderColor: '#D4A574' },
-    searchButtonText: { fontSize: 13, color: '#78716C' },
-    actionsContainer: { width: '100%', flexDirection: 'row', alignItems: 'center', gap: 8 },
-    dropdownButton: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#F5F0E8', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20, borderWidth: 1, borderColor: '#D4A574' },
-    dropdownButtonText: { fontSize: 13, fontWeight: '500', color: '#78350F', marginRight: 0 },
-    dropdownIcon: { marginTop: 1 },
+    segmentedActions: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#F5F0E8', borderRadius: 20, borderWidth: 1, borderColor: '#D4A574', overflow: 'hidden', flexShrink: 1, minWidth: 0, marginLeft: 12 },
+    miniSearchButton: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 8, flexShrink: 1, minWidth: 0 },
+    miniSearchText: { fontSize: 12.5, color: '#78350F', maxWidth: 40, flexShrink: 1 },
+    segmentedFilterButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 11, paddingVertical: 8, flexShrink: 1, minWidth: 0 },
+    segmentedDivider: { width: 1, alignSelf: 'stretch', backgroundColor: 'rgba(212, 165, 116, 0.7)' },
+    dropdownButtonText: { fontSize: 12.5, fontWeight: '500', color: '#78350F', maxWidth: 75 },
 
     // --- Styles de la Modale ---
     modalOverlay: { flex: 1, backgroundColor: 'rgba(0, 0, 0, 0.5)', justifyContent: 'flex-end' },
