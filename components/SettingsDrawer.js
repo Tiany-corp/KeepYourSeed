@@ -13,6 +13,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { usePushNotifications } from '../hooks/usePushNotifications';
 import TimeWheelPickerModal from './TimeWheelPickerModal';
 import AccountBenefitsModal from './AccountBenefitsModal';
+import TermsScreen from '../screens/TermsScreen';
 
 const DRAWER_WIDTH = 280;
 
@@ -37,6 +38,7 @@ export default function SettingsDrawer({ visible, onClose, session, onDataCleare
     const [showTimePicker, setShowTimePicker] = useState(false);
     const [showAutoSyncModal, setShowAutoSyncModal] = useState(false);
     const [showAccountBenefitsModal, setShowAccountBenefitsModal] = useState(false);
+    const [showTermsModal, setShowTermsModal] = useState(false);
 
     const handleConfirmAutoSync = async () => {
         setAutoSync(true);
@@ -584,14 +586,23 @@ export default function SettingsDrawer({ visible, onClose, session, onDataCleare
                 </ScrollView>
 
                 {/* Footer avec interaction cachée */}
-                <TouchableOpacity
-                    style={styles.footer}
-                    onPress={handleSecretClick}
-                    activeOpacity={0.8}
-                >
-                    <Logo size={36} style={styles.footerLogo} variant="brand" />
-                    <Text style={styles.footerText}>KeepYourSeed v1.0.0</Text>
-                </TouchableOpacity>
+                <View style={styles.footer}>
+                    <TouchableOpacity
+                        style={styles.footerBrand}
+                        onPress={handleSecretClick}
+                        activeOpacity={0.8}
+                    >
+                        <Logo size={36} style={styles.footerLogo} variant="brand" />
+                        <Text style={styles.footerText}>KeepYourSeed v1.0.0</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                        onPress={() => setShowTermsModal(true)}
+                        hitSlop={{ top: 8, bottom: 8, left: 12, right: 12 }}
+                        style={styles.footerPrivacyBtn}
+                    >
+                        <Text style={styles.footerPrivacyText}>Confidentialité & Conditions</Text>
+                    </TouchableOpacity>
+                </View>
             </Animated.View>
 
             {/* Modale de confirmation d'activation de la synchronisation automatique */}
@@ -641,6 +652,16 @@ export default function SettingsDrawer({ visible, onClose, session, onDataCleare
                     navigation.navigate('Auth', { initialMode: 'signup' });
                 }}
             />
+
+            {/* Modale Confidentialité & Conditions */}
+            <Modal
+                visible={showTermsModal}
+                animationType="slide"
+                statusBarTranslucent={true}
+                onRequestClose={() => setShowTermsModal(false)}
+            >
+                <TermsScreen onBack={() => setShowTermsModal(false)} />
+            </Modal>
         </View>
     );
 }
@@ -664,9 +685,12 @@ const styles = StyleSheet.create({
     menuIcon: { marginRight: 16 },
     menuItemTextDanger: { fontSize: 16, color: '#ef4444' },
     menuItemText: { fontSize: 16, color: '#292524' },
-    footer: { padding: 20, borderTopWidth: 1, borderTopColor: '#D4A574', alignItems: 'center' },
+    footer: { paddingVertical: 14, paddingHorizontal: 20, borderTopWidth: 1, borderTopColor: '#D4A574', alignItems: 'center' },
+    footerBrand: { alignItems: 'center' },
     footerLogo: { marginBottom: 6 },
     footerText: { fontSize: 12, color: '#78716C' },
+    footerPrivacyBtn: { marginTop: 6 },
+    footerPrivacyText: { fontSize: 11, color: '#78350F', textDecorationLine: 'underline', opacity: 0.85 },
     notConnectedText: { fontSize: 13, color: '#78716C', textAlign: 'center', lineHeight: 20, paddingBottom: 3 },
     info: {
         width: 19,

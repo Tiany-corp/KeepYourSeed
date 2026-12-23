@@ -4,6 +4,7 @@ import { supabase } from '../services/supabase';
 import { signInWithGoogle } from '../services/googleAuth';
 import { signInWithApple } from '../services/appleAuth';
 import AppleSignInButton from '../components/AppleSignInButton';
+import GoogleLogo from '../components/GoogleLogo';
 import Logo from '../components/Logo';
 import GuestModeBanner from '../components/GuestModeBanner';
 import { Eye, EyeOff } from 'lucide-react-native';
@@ -82,6 +83,36 @@ export default function LoginScreen({ onSwitchToSignUp, onGoBack }) {
                         <Logo size={60} variant="brand" />
                     </View>
 
+                    {/* Apple Button (iOS uniquement) */}
+                    <View style={styles.inputContainer}>
+                        <AppleSignInButton onPress={handleAppleSignIn} disabled={isBusy} />
+                    </View>
+
+                    {/* Google Button */}
+                    <View style={styles.inputContainer}>
+                        <TouchableOpacity
+                            style={styles.googleButton}
+                            onPress={handleGoogleSignIn}
+                            disabled={isBusy}
+                        >
+                            {googleLoading ? (
+                                <ActivityIndicator color="#292524" />
+                            ) : (
+                                <View style={styles.googleButtonContent}>
+                                    <GoogleLogo size={20} style={styles.googleIcon} />
+                                    <Text style={styles.googleButtonText}>Connexion avec Google</Text>
+                                </View>
+                            )}
+                        </TouchableOpacity>
+                    </View>
+
+                    {/* Separator */}
+                    <View style={styles.separator}>
+                        <View style={styles.separatorLine} />
+                        <Text style={styles.separatorText}>ou</Text>
+                        <View style={styles.separatorLine} />
+                    </View>
+
                     <View style={styles.inputContainer}>
                         <Text style={styles.inputLabel}>Email</Text>
                         <TextInput
@@ -122,36 +153,6 @@ export default function LoginScreen({ onSwitchToSignUp, onGoBack }) {
                             disabled={isBusy}
                         >
                             {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>Se connecter</Text>}
-                        </TouchableOpacity>
-                    </View>
-
-                    {/* Separator */}
-                    <View style={styles.separator}>
-                        <View style={styles.separatorLine} />
-                        <Text style={styles.separatorText}>ou</Text>
-                        <View style={styles.separatorLine} />
-                    </View>
-
-                    {/* Apple Button (iOS uniquement) */}
-                    <View style={styles.inputContainer}>
-                        <AppleSignInButton onPress={handleAppleSignIn} disabled={isBusy} />
-                    </View>
-
-                    {/* Google Button */}
-                    <View style={styles.inputContainer}>
-                        <TouchableOpacity
-                            style={styles.googleButton}
-                            onPress={handleGoogleSignIn}
-                            disabled={isBusy}
-                        >
-                            {googleLoading ? (
-                                <ActivityIndicator color="#292524" />
-                            ) : (
-                                <View style={styles.googleButtonContent}>
-                                    <Text style={styles.googleIcon}>G</Text>
-                                    <Text style={styles.googleButtonText}>Connexion avec Google</Text>
-                                </View>
-                            )}
                         </TouchableOpacity>
                     </View>
 
@@ -196,7 +197,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         gap: 12,
-        marginBottom: 30,
+        marginBottom: 24,
     },
     title: {
         fontSize: 30,
@@ -255,18 +256,19 @@ const styles = StyleSheet.create({
     },
     secondaryText: {
         color: '#78716C', // seed-muted
-        fontSize: 14,
+        fontSize: 11,
     },
     secondaryLinkText: {
         color: '#78350F',
-        fontSize: 14,
+        fontSize: 11,
         fontWeight: 'bold',
         textDecorationLine: 'underline',
     },
     separator: {
         flexDirection: 'row',
         alignItems: 'center',
-        marginVertical: 12,
+        marginTop: 14,
+        marginBottom: 10,
     },
     separatorLine: {
         flex: 1,
@@ -298,9 +300,6 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     googleIcon: {
-        fontSize: 20,
-        fontWeight: 'bold',
-        color: '#4285F4',
         marginRight: 10,
     },
     googleButtonText: {

@@ -4,6 +4,7 @@ import { supabase } from '../services/supabase';
 import { signInWithGoogle } from '../services/googleAuth';
 import { signInWithApple } from '../services/appleAuth';
 import AppleSignInButton from '../components/AppleSignInButton';
+import GoogleLogo from '../components/GoogleLogo';
 import Logo from '../components/Logo';
 import GuestModeBanner from '../components/GuestModeBanner';
 import AccountBenefitsModal from '../components/AccountBenefitsModal';
@@ -119,7 +120,64 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                         <Logo size={42} variant="brand" />
                     </View>
 
+                    <View style={styles.inputContainer}>
+                        <AppleSignInButton onPress={handleAppleSignIn} disabled={isBusy} />
+                    </View>
 
+                    <View style={styles.inputContainer}>
+                        <TouchableOpacity
+                            style={styles.googleButton}
+                            onPress={handleGoogleSignIn}
+                            disabled={isBusy}
+                        >
+                            {googleLoading ? (
+                                <ActivityIndicator color="#292524" />
+                            ) : (
+                                <View style={styles.googleButtonContent}>
+                                    <GoogleLogo size={20} style={styles.googleIcon} />
+                                    <Text style={styles.googleButtonText}>Créer avec Google</Text>
+                                </View>
+                            )}
+                        </TouchableOpacity>
+                    </View>
+
+                    <Animated.View style={{ flexDirection: 'row', alignItems: 'flex-start', marginTop: 10, paddingHorizontal: 4, transform: [{ translateX: termsShakeAnim }] }}>
+                        <TouchableOpacity
+                            onPress={() => {
+                                const next = !acceptedTerms;
+                                setAcceptedTerms(next);
+                                if (next) setTermsError(false);
+                            }}
+                            style={{
+                                width: 22,
+                                height: 22,
+                                borderRadius: 6,
+                                borderWidth: 2,
+                                borderColor: termsError ? '#DC2626' : (acceptedTerms ? '#78350F' : '#D4A574'),
+                                backgroundColor: acceptedTerms ? '#78350F' : (termsError ? 'rgba(220, 38, 38, 0.08)' : 'transparent'),
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                marginRight: 10,
+                                marginTop: 1,
+                            }}
+                        >
+                            {acceptedTerms && <Check size={13} color="#FFFFFF" strokeWidth={3} />}
+                        </TouchableOpacity>
+                        <Text style={{ flex: 1, color: termsError ? '#DC2626' : '#78716C', fontSize: 12.5, lineHeight: 18 }}>
+                            J'accepte les{' '}
+                            <Text onPress={onShowTerms} style={{ color: termsError ? '#DC2626' : '#78350F', fontWeight: 'bold', textDecorationLine: 'underline' }}>
+                                Conditions d'Utilisation et la Politique de Confidentialité
+                            </Text>
+
+                        </Text>
+                    </Animated.View>
+
+                    {/* Separator */}
+                    <View style={styles.separator}>
+                        <View style={styles.separatorLine} />
+                        <Text style={styles.separatorText}>ou</Text>
+                        <View style={styles.separatorLine} />
+                    </View>
 
                     <View style={styles.inputContainer}>
                         <Text style={styles.inputLabel}>Email</Text>
@@ -181,7 +239,7 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                             onPress={signUpWithEmail}
                             disabled={isBusy}
                         >
-                            {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>Créer mon compte*</Text>}
+                            {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>Créer mon compte</Text>}
                         </TouchableOpacity>
                     </View>
 
@@ -190,73 +248,11 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                         <TouchableOpacity
                             onPress={onSwitchToLogin}
                             disabled={isBusy}
+                            hitSlop={{ top: 10, bottom: 10, left: 8, right: 8 }}
                         >
                             <Text style={styles.secondaryLinkText}>Connecte-toi !</Text>
                         </TouchableOpacity>
                     </View>
-
-                    {/* Separator */}
-                    <View style={styles.separator}>
-                        <View style={styles.separatorLine} />
-                        <Text style={styles.separatorText}>ou</Text>
-                        <View style={styles.separatorLine} />
-                    </View>
-
-                    <View style={styles.inputContainer}>
-                        <AppleSignInButton onPress={handleAppleSignIn} disabled={isBusy} />
-                    </View>
-
-                    <View style={styles.inputContainer}>
-                        <TouchableOpacity
-                            style={styles.googleButton}
-                            onPress={handleGoogleSignIn}
-                            disabled={isBusy}
-                        >
-                            {googleLoading ? (
-                                <ActivityIndicator color="#292524" />
-                            ) : (
-                                <View style={styles.googleButtonContent}>
-                                    <Text style={styles.googleIcon}>G</Text>
-                                    <Text style={styles.googleButtonText}>Créer via Google*</Text>
-                                </View>
-                            )}
-                        </TouchableOpacity>
-                    </View>
-
-                    <Animated.View style={{ flexDirection: 'row', alignItems: 'flex-start', marginTop: 14, paddingHorizontal: 4, transform: [{ translateX: termsShakeAnim }] }}>
-                        <TouchableOpacity
-                            onPress={() => {
-                                const next = !acceptedTerms;
-                                setAcceptedTerms(next);
-                                if (next) setTermsError(false);
-                            }}
-                            style={{
-                                width: 22,
-                                height: 22,
-                                borderRadius: 6,
-                                borderWidth: 2,
-                                borderColor: termsError ? '#DC2626' : (acceptedTerms ? '#78350F' : '#D4A574'),
-                                backgroundColor: acceptedTerms ? '#78350F' : (termsError ? 'rgba(220, 38, 38, 0.08)' : 'transparent'),
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                marginRight: 10,
-                                marginTop: 1,
-                            }}
-                        >
-                            {acceptedTerms && <Check size={13} color="#FFFFFF" strokeWidth={3} />}
-                        </TouchableOpacity>
-                        <Text style={{ flex: 1, color: termsError ? '#DC2626' : '#78716C', fontSize: 12.5, lineHeight: 18 }}>
-                            *J'accepte les{' '}
-                            <Text onPress={onShowTerms} style={{ color: termsError ? '#DC2626' : '#78350F', fontWeight: 'bold', textDecorationLine: 'underline' }}>
-                                Conditions d'Utilisation
-                            </Text>
-                            {' '}et la{' '}
-                            <Text onPress={onShowTerms} style={{ color: termsError ? '#DC2626' : '#78350F', fontWeight: 'bold', textDecorationLine: 'underline' }}>
-                                Politique de Confidentialité
-                            </Text>
-                        </Text>
-                    </Animated.View>
-
 
                 </View>
             </ScrollView>
@@ -301,7 +297,7 @@ const styles = StyleSheet.create({
     primaryButtonText: { color: '#fff', fontSize: 16, fontWeight: 'bold' },
     switchAuthRow: {
         flexDirection: 'row',
-        alignItems: 'end',
+        alignItems: 'center',
         justifyContent: 'center',
         gap: 6,
         marginTop: 5,
@@ -317,12 +313,12 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         textDecorationLine: 'underline',
     },
-    separator: { flexDirection: 'row', alignItems: 'center', marginTop: 20 },
+    separator: { flexDirection: 'row', alignItems: 'center', marginTop: 14, marginBottom: 10 },
     separatorLine: { flex: 1, height: 1, backgroundColor: '#D4A574' },
     separatorText: { marginHorizontal: 12, color: '#78716C', fontSize: 14 },
     googleButton: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff', borderWidth: 1, borderColor: '#D4A574', elevation: 1 },
     googleButtonContent: { flexDirection: 'row', alignItems: 'center' },
-    googleIcon: { fontSize: 20, fontWeight: 'bold', color: '#4285F4', marginRight: 10 },
+    googleIcon: { marginRight: 10 },
     googleButtonText: { color: '#292524', fontSize: 16, fontWeight: '600' },
 
 });

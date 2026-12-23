@@ -9,14 +9,14 @@ export const ACCOUNT_PERKS = [
         icon: Cloud,
         color: '#78350F',
         bgColor: 'rgba(120, 53, 15, 0.10)',
-        bold: "Option Sauvegarde Cloud",
-        rest: "30 Mo d'espace en ligne alloué pour sauvegarder tes pensées.",
+        bold: "Accès à un stockage en ligne",
+        rest: "Déblocage de 30 Mo d'espace en ligne alloué pour sauvegarder tes pensées.",
     },
     {
         icon: ShieldCheck,
         color: '#D97706',
         bgColor: 'rgba(217, 119, 6, 0.12)',
-        bold: 'Sauvegarde sur mesure',
+        bold: 'Possibilité de sauvegarde auto',
         rest: 'Rien n’est envoyé en ligne tant que tu n’actives pas la « Sauvegarde Auto ».',
     },
     {
