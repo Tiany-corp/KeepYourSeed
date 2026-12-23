@@ -49,8 +49,8 @@ export default function LoginScreen({ onSwitchToSignUp, onGoBack }) {
     async function handleGoogleSignIn() {
         setGoogleLoading(true);
         try {
-            await signInWithGoogle();
-            if (onGoBack) onGoBack();
+            const success = await signInWithGoogle();
+            if (success && onGoBack) onGoBack();
         } catch (error) {
             Alert.alert('Erreur', error.message);
         } finally {
@@ -100,7 +100,7 @@ export default function LoginScreen({ onSwitchToSignUp, onGoBack }) {
                             ) : (
                                 <View style={styles.googleButtonContent}>
                                     <GoogleLogo size={20} style={styles.googleIcon} />
-                                    <Text style={styles.googleButtonText}>Connexion avec Google</Text>
+                                    <Text style={styles.googleButtonText}>Continuer avec Google</Text>
                                 </View>
                             )}
                         </TouchableOpacity>
@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         gap: 6,
-        marginTop: 16,
+        marginTop: 7,
     },
     secondaryText: {
         color: '#78716C', // seed-muted
@@ -261,6 +261,7 @@ const styles = StyleSheet.create({
     secondaryLinkText: {
         color: '#78350F',
         fontSize: 11,
+        opacity: 0.8,
         fontWeight: 'bold',
         textDecorationLine: 'underline',
     },

@@ -79,8 +79,8 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
         if (!requireAcceptedTerms()) return;
         setGoogleLoading(true);
         try {
-            await signInWithGoogle();
-            if (onGoBack) onGoBack();
+            const success = await signInWithGoogle();
+            if (success && onGoBack) onGoBack();
         } catch (error) {
             Alert.alert('Erreur', error.message);
         } finally {
@@ -135,7 +135,7 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                             ) : (
                                 <View style={styles.googleButtonContent}>
                                     <GoogleLogo size={20} style={styles.googleIcon} />
-                                    <Text style={styles.googleButtonText}>Créer avec Google</Text>
+                                    <Text style={styles.googleButtonText}>Continuer avec Google</Text>
                                 </View>
                             )}
                         </TouchableOpacity>
@@ -149,8 +149,8 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                                 if (next) setTermsError(false);
                             }}
                             style={{
-                                width: 22,
-                                height: 22,
+                                width: 20,
+                                height: 20,
                                 borderRadius: 6,
                                 borderWidth: 2,
                                 borderColor: termsError ? '#DC2626' : (acceptedTerms ? '#78350F' : '#D4A574'),
@@ -163,7 +163,7 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                         >
                             {acceptedTerms && <Check size={13} color="#FFFFFF" strokeWidth={3} />}
                         </TouchableOpacity>
-                        <Text style={{ flex: 1, color: termsError ? '#DC2626' : '#78716C', fontSize: 12.5, lineHeight: 18 }}>
+                        <Text style={{ flex: 1, color: termsError ? '#DC2626' : '#78716C', fontSize: 11, lineHeight: 18 }}>
                             J'accepte les{' '}
                             <Text onPress={onShowTerms} style={{ color: termsError ? '#DC2626' : '#78350F', fontWeight: 'bold', textDecorationLine: 'underline' }}>
                                 Conditions d'Utilisation et la Politique de Confidentialité

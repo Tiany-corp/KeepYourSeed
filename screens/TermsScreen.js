@@ -46,7 +46,7 @@ const PRIVACY_SECTIONS = [
         title: '3. Stockage : téléphone vs Cloud',
         paragraphs: [
             "Keep Your Seeds repose sur une approche « Local-First ».",
-            "Mode local : sans compte, ou sans sauvegarde automatique activée, vos audios restent exclusivement sur votre téléphone. Nous n'y avons aucun accès.",
+            "Mode local : sans compte, ou sans sauvegarde automatique activée, vos audios restent exclusivement sur votre téléphone. Il n'y a aucun envoi sur le Cloud.",
             "Mode Cloud : si vous créez un compte et activez la sauvegarde automatique, vos audios et étiquettes sont transférés de façon chiffrée (HTTPS) vers notre hébergeur Supabase en Irlande (Union Européenne), avec un accès strictement restreint à votre compte. Déconnecter votre compte conserve vos notes sur votre appareil.",
         ],
     },
@@ -175,11 +175,12 @@ export default function TermsScreen({ onBack }) {
     return (
         <SafeScreen style={styles.container}>
             <View style={styles.header}>
+
+                <Text style={styles.headerTitle}>Confidentialité & Conditions</Text>
+                <View style={{ width: 40 }} />
                 <TouchableOpacity onPress={onBack} style={styles.backButton}>
                     <ArrowLeft size={20} color="#78350F" />
                 </TouchableOpacity>
-                <Text style={styles.headerTitle}>Confidentialité & Conditions</Text>
-                <View style={{ width: 40 }} />
             </View>
 
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
