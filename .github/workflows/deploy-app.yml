@@ -39,9 +39,16 @@ jobs:
              echo "Error: SERVER_HOST secret is empty or unavailable!"
              exit 1
           fi
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          if [ -z "${{ secrets.SERVER_USER }}" ]; then
+             echo "Error: SERVER_USER secret is empty or unavailable!"
+             exit 1
+          fi
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" | tr -d '\r' > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
-          ssh-keyscan -H "${{ secrets.SERVER_HOST }}" >> ~/.ssh/known_hosts
+          if ! ssh-keyscan -v -T 10 -H "${{ secrets.SERVER_HOST }}" >> ~/.ssh/known_hosts; then
+            echo "Error: ssh-keyscan failed for SERVER_HOST (check secret format, DNS, or Infomaniak SSH firewall/IP restrictions)."
+            exit 1
+          fi
 
       - name: 🚀 Deploy via Rsync
         run: |
