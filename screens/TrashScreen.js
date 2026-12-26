@@ -251,36 +251,38 @@ export default function TrashScreen({ navigation }) {
                 }
             />
 
-            <View style={styles.infoBanner}>
-                <ShieldAlert size={16} color="#78350F" style={{ marginRight: 8 }} />
-                <Text style={styles.infoText}>Les notes sont conservées ici pour être restaurées en cas d'erreur.</Text>
-            </View>
-
-            {isLoading && recordings.length === 0 ? (
-                <View style={styles.loaderContainer}>
-                    <ActivityIndicator size="large" color="#78350F" />
+            <View style={styles.mainWrapper}>
+                <View style={styles.infoBanner}>
+                    <ShieldAlert size={16} color="#78350F" style={{ marginRight: 8 }} />
+                    <Text style={styles.infoText}>Les notes sont conservées ici pour être restaurées en cas d'erreur.</Text>
                 </View>
-            ) : (
-                <FlatList
-                    data={recordings}
-                    keyExtractor={(item) => item.id}
-                    contentContainerStyle={styles.listContent}
-                    renderItem={({ item, index }) => (
-                        <Animated.View entering={FadeInUp.delay(index * 50).duration(400)}>
-                            <RecordingItem
-                                item={item}
-                                isPlaying={audioPlayer.currentTrack?.id === item.id && audioPlayer.isPlaying}
-                                onTogglePlay={() => audioPlayer.play(item)}
-                                onOptions={() => { }} // Pas d'options standards en corbeille
-                                isTrashMode={true} // Nouveau flag pour adapter l'UI du composant
-                                onRestore={() => handleRestore(item)}
-                                onDeletePermanent={() => handlePermanentDelete(item)}
-                            />
-                        </Animated.View>
-                    )}
-                    ListEmptyComponent={renderEmptyState}
-                />
-            )}
+
+                {isLoading && recordings.length === 0 ? (
+                    <View style={styles.loaderContainer}>
+                        <ActivityIndicator size="large" color="#78350F" />
+                    </View>
+                ) : (
+                    <FlatList
+                        data={recordings}
+                        keyExtractor={(item) => item.id}
+                        contentContainerStyle={styles.listContent}
+                        renderItem={({ item, index }) => (
+                            <Animated.View entering={FadeInUp.delay(index * 50).duration(400)}>
+                                <RecordingItem
+                                    item={item}
+                                    isPlaying={audioPlayer.currentTrack?.id === item.id && audioPlayer.isPlaying}
+                                    onTogglePlay={() => audioPlayer.play(item)}
+                                    onOptions={() => { }} // Pas d'options standards en corbeille
+                                    isTrashMode={true} // Nouveau flag pour adapter l'UI du composant
+                                    onRestore={() => handleRestore(item)}
+                                    onDeletePermanent={() => handlePermanentDelete(item)}
+                                />
+                            </Animated.View>
+                        )}
+                        ListEmptyComponent={renderEmptyState}
+                    />
+                )}
+            </View>
 
             {/* Modale de sélection des orphelins */}
             <Modal
@@ -370,6 +372,12 @@ const styles = StyleSheet.create({
         padding: 8,
         backgroundColor: '#FEE2E2',
         borderRadius: 20,
+    },
+    mainWrapper: {
+        flex: 1,
+        width: '100%',
+        maxWidth: 760,
+        alignSelf: 'center',
     },
     infoBanner: {
         flexDirection: 'row',

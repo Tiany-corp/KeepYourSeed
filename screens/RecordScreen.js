@@ -292,8 +292,10 @@ export default function RecordScreen() {
                     )}
                 </View>
 
-                <Footer session={session} isRecording={isRecording} streakCount={streakCount} />
+                <View />
             </View>
+
+            <Footer session={session} isRecording={isRecording} streakCount={streakCount} />
 
             {/* Modale de titre après enregistrement */}
             <TitleModal
@@ -310,7 +312,7 @@ export default function RecordScreen() {
 
 const styles = StyleSheet.create({
     safeArea: { flex: 1, backgroundColor: '#FAF7F2', width: '100%' },
-    mainContent: { flex: 1, justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 16 },
+    mainContent: { flex: 1, justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 16, width: '100%', maxWidth: 760, alignSelf: 'center' },
     zone2Container: { alignItems: 'center', width: '100%' },
     headerTitleContainer: { alignItems: 'center', justifyContent: 'center' },
     pageTitle: { fontSize: 20, fontWeight: '700', color: '#78350F', letterSpacing: -0.5 },

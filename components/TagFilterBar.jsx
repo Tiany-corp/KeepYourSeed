@@ -549,7 +549,7 @@ const styles = StyleSheet.create({
 
     // --- Styles de la Modale ---
     modalOverlay: { flex: 1, backgroundColor: 'rgba(0, 0, 0, 0.5)', justifyContent: 'flex-end' },
-    modalContent: { backgroundColor: '#FAF7F2', borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 24, maxHeight: '80%' },
+    modalContent: { backgroundColor: '#FAF7F2', borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 24, maxHeight: '80%', width: '100%', maxWidth: 560, alignSelf: 'center' },
     header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 15 },
     modalTitle: { fontSize: 18, fontWeight: 'bold', color: '#292524' },
     headerRightActions: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 7 },

@@ -26,7 +26,7 @@ export default function Footer({ session, isRecording, streakCount = 0 }) {
 }
 
 const styles = StyleSheet.create({
-    footerContainer: { width: '100%', alignItems: 'center', borderTopWidth: 1, borderTopColor: '#D4A574', paddingTop: 12 },
+    footerContainer: { width: '100%', alignItems: 'center', borderTopWidth: 1, borderTopColor: '#D4A574', paddingTop: 12, paddingBottom: 16, paddingHorizontal: 20 },
     footerRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
     streakBadge: { flexDirection: 'row', alignItems: 'center', gap: 2 },
     streakNumber: { fontSize: 13, fontWeight: '600', color: '#D97706' },

@@ -159,6 +159,9 @@ const styles = StyleSheet.create({
         maxHeight: '80%',
         minHeight: '50%',
         paddingTop: 20,
+        width: '100%',
+        maxWidth: 600,
+        alignSelf: 'center',
     },
     header: {
         flexDirection: 'row',

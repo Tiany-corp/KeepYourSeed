@@ -223,7 +223,7 @@ export default function AudioPlayer() {
 
 const styles = StyleSheet.create({
     miniPlayerContainer: { position: 'absolute', bottom: 0, left: 0, right: 0, borderTopWidth: 1, borderTopColor: '#D4A574', backgroundColor: '#F5F0E8', paddingHorizontal: 16, paddingVertical: 12 },
-    miniPlayerRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+    miniPlayerRow: { flexDirection: 'row', alignItems: 'center', gap: 12, width: '100%', maxWidth: 760, alignSelf: 'center' },
     miniPlayButton: { borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: '#78350F', width: 36, height: 36 },
     miniPlayerInfo: { flex: 1 },
     miniPlayerTitle: { fontSize: 14, fontWeight: '500', color: '#292524' },

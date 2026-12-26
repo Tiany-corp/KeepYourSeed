@@ -186,6 +186,9 @@ const styles = StyleSheet.create({
     },
     content: {
         flex: 1,
+        width: '100%',
+        maxWidth: 820,
+        alignSelf: 'center',
     },
     description: {
         fontSize: 14,

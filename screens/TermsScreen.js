@@ -43,10 +43,10 @@ const PRIVACY_SECTIONS = [
     },
     {
         icon: Cloud,
-        title: '3. Stockage : téléphone vs Cloud',
+        title: '3. Stockage : téléphone et Cloud',
         paragraphs: [
             "Keep Your Seeds repose sur une approche « Local-First ».",
-            "Mode local : sans compte, ou sans sauvegarde automatique activée, vos audios restent exclusivement sur votre téléphone. Il n'y a aucun envoi sur le Cloud.",
+            "Mode local : sans compte, ou sans sauvegarde automatique activée, vos audios restent exclusivement sur votre téléphone. Il n'y a aucun envoi sur Cloud.",
             "Mode Cloud : si vous créez un compte et activez la sauvegarde automatique, vos audios et étiquettes sont transférés de façon chiffrée (HTTPS) vers notre hébergeur Supabase en Irlande (Union Européenne), avec un accès strictement restreint à votre compte. Déconnecter votre compte conserve vos notes sur votre appareil.",
         ],
     },
@@ -250,6 +250,9 @@ const styles = StyleSheet.create({
     },
     content: {
         padding: 20,
+        width: '100%',
+        maxWidth: 760,
+        alignSelf: 'center',
     },
     introSection: {
         alignItems: 'center',

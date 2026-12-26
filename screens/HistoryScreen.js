@@ -678,6 +678,9 @@ const styles = StyleSheet.create({
     },
     listContent: {
         padding: 16,
+        width: '100%',
+        maxWidth: 760,
+        alignSelf: 'center',
     },
     emptyText: {
         textAlign: 'center',

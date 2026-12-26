@@ -107,7 +107,14 @@ export default function SignUpScreen({ onSwitchToLogin, onShowTerms, onGoBack })
                 <View style={styles.card}>
                     <View style={styles.headerRow}>
                         <View style={styles.titleRow}>
-                            <Text style={styles.title}>Créer un compte</Text>
+                            <Text
+                                style={styles.title}
+                                numberOfLines={1}
+                                adjustsFontSizeToFit
+                                minimumFontScale={0.85}
+                            >
+                                Créer un compte
+                            </Text>
                             <TouchableOpacity
                                 onPress={() => setShowBenefitsModal(true)}
                                 activeOpacity={0.7}
@@ -274,7 +281,7 @@ const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: '#FAF7F2' },
     scrollContent: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 36, paddingTop: 28, paddingBottom: 24 },
     card: { width: '100%', maxWidth: 400, alignSelf: 'center' },
-    title: { fontSize: 27, fontWeight: 'bold', color: '#292524' },
+    title: { fontSize: 24, fontWeight: 'bold', color: '#292524', flexShrink: 1 },
     inputContainer: { paddingVertical: 4 },
     inputLabel: { fontSize: 13, fontWeight: '600', color: '#78350F', marginBottom: 4 },
     input: { backgroundColor: '#F5F0E8', paddingHorizontal: 14, paddingVertical: 12, borderRadius: 8, fontSize: 16, borderWidth: 1, borderColor: '#D4A574', color: '#292524' },
@@ -288,9 +295,10 @@ const styles = StyleSheet.create({
     },
     titleRow: {
         flex: 1,
+        minWidth: 0,
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 3,
+        gap: 4,
     },
     mt5: { marginTop: 14 },
     primaryButton: { backgroundColor: '#78350F', paddingVertical: 14, paddingHorizontal: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center', elevation: 2 },
