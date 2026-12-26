@@ -5,6 +5,23 @@ Ce fichier garde la trace des déploiements OTA effectués via Expo Application 
 > [!NOTE]
 > L'application actuellement installée sur le téléphone de test est configurée pour écouter la branche **`preview`**. Toutes les mises à jour de test doivent donc être déployées sur cette branche.
 
+## 26 Décembre 2026
+
+### 🚀 Déploiement Preview OTA (Layout Responsive, Logo SVG, Google OAuth, CGU & Recherche)
+- **Branche cible :** `preview` (commande: `eas update --branch preview --platform all --message "Layout responsive tablette/web, logo SVG, Google OAuth, CGU et barre de recherche"`)
+- **Plateformes :** `android`, `ios` (Runtime Version : `1.0.0`)
+- **Message :** `Layout responsive tablette/web, logo SVG, Google OAuth, CGU et barre de recherche`
+- **Commit :** `8018c9c`
+- **Update Group ID :** `fc78080b-6e11-46d7-b06a-c5c6357dde94`
+- **Android Update ID :** `01a2b476-8e1f-7f9c-91fe-717e548586ec`
+- **iOS Update ID :** `01a2b476-8e1f-78e6-bbdd-43cdd528afc8`
+- **Lien du dashboard :** [Update fc78080b](https://expo.dev/accounts/tianyr/projects/KeepYourSeed/updates/fc78080b-6e11-46d7-b06a-c5c6357dde94)
+- **Modifications principales :**
+  - **Layout responsive tablette/web :** Adaptation pleine largeur sur `App.js`, `RecordScreen`, `GardenScreen`, `HistoryScreen`, `TrashScreen`, `RecordButton`, `AudioPlayer`, `Footer` et `SearchModal`.
+  - **Logo & Auth (`Logo.js`, `GoogleLogo.jsx`, `googleAuth.js`, `LoginScreen.js`, `SignUpScreen.js`) :** Correction du `viewBox` du logo, ajout du logo Google SVG, correction du blocage lors de l'annulation OAuth Google et refonte des écrans de connexion/inscription.
+  - **CGU / Confidentialité (`TermsScreen.js`, `SettingsDrawer.js`) :** Contenu complet des conditions d'utilisation et politique de confidentialité + lien depuis le tiroir de paramètres.
+  - **Recherche & Étiquettes (`TagFilterBar.jsx`, `SearchModal.jsx`, `HistoryScreen.js`) :** Harmonisation de la hauteur des modales et de la barre de recherche/filtre en ligne.
+
 ## 28 Novembre 2026
 
 ### 🚀 Déploiement Production OTA iOS (Fix Enregistrement Audio iOS)

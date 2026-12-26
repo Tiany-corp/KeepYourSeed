@@ -289,12 +289,12 @@ const styles = StyleSheet.create({
     headerRow: {
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-between',
+        justifyContent: 'center',
         gap: 12,
         marginBottom: 18,
     },
     titleRow: {
-        flex: 1,
+        flexShrink: 1,
         minWidth: 0,
         flexDirection: 'row',
         alignItems: 'center',
