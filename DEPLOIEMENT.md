@@ -7,6 +7,31 @@ Ce fichier garde la trace des déploiements OTA effectués via Expo Application 
 
 ## 26 Décembre 2026
 
+### 🚀 Déploiement Production OTA (Logo SVG normalisé, Centrage SignUp & Version V1.0.0)
+- **Branche cible :** `production` (commande: `npx eas update --branch production --platform all --message "Normalisation Logo SVG, centrage SignUp et version V1.0.0" --non-interactive`)
+- **Plateformes :** `android`, `ios` (Runtime Version : `1.0.0`)
+- **Message :** `Normalisation Logo SVG, centrage SignUp et version V1.0.0`
+- **Commit :** `283ea73`
+- **Update Group ID :** `46ad4361-6aa8-4f2c-844c-bb250341f2fc`
+- **Android Update ID :** `01a2b487-edbf-7f6c-a1ef-8f1a1564f7fc`
+- **iOS Update ID :** `01a2b487-edbf-7bff-99fc-cda70d11ef27`
+- **Lien du dashboard :** [Update 46ad4361](https://expo.dev/accounts/tianyr/projects/KeepYourSeed/updates/46ad4361-6aa8-4f2c-844c-bb250341f2fc)
+- **Modifications principales :**
+  - **Logo SVG (`Logo.js`) :** Normalisation des tracés en coordonnées positives (`viewBox="0 0 200 250"`) sans `transform="translate(...)"` pour corriger la découpe à gauche sur Web.
+  - **Écran d'inscription (`SignUpScreen.js`) :** Centrage horizontal de l'en-tête (`Créer un compte (i) + Logo`) sur Web et tablette.
+  - **Pied de page (`Footer.jsx`) :** Affichage unifié de la version `(V1.0.0)`.
+
+### 🚀 Déploiement Preview OTA (Logo SVG normalisé, Centrage SignUp & Version V1.0.0)
+- **Branche cible :** `preview` (commande: `npx eas update --branch preview --platform all --message "Normalisation Logo SVG, centrage SignUp et version V1.0.0" --non-interactive`)
+- **Plateformes :** `android`, `ios` (Runtime Version : `1.0.0`)
+- **Message :** `Normalisation Logo SVG, centrage SignUp et version V1.0.0`
+- **Commit :** `283ea73`
+- **Update Group ID :** `14843c8d-b1c3-4602-bf97-4b650060702d`
+- **Android Update ID :** `01a2b483-fa34-7522-87bc-6cc0895c7dea`
+- **iOS Update ID :** `01a2b483-fa34-70a0-af4f-9fb9ea8aba2e`
+- **Lien du dashboard :** [Update 14843c8d](https://expo.dev/accounts/tianyr/projects/KeepYourSeed/updates/14843c8d-b1c3-4602-bf97-4b650060702d)
+- **Modifications principales :** Mêmes modifications que la mise à jour `production` ci-dessus (`283ea73`).
+
 ### 🚀 Déploiement Preview OTA (Layout Responsive, Logo SVG, Google OAuth, CGU & Recherche)
 - **Branche cible :** `preview` (commande: `eas update --branch preview --platform all --message "Layout responsive tablette/web, logo SVG, Google OAuth, CGU et barre de recherche"`)
 - **Plateformes :** `android`, `ios` (Runtime Version : `1.0.0`)
