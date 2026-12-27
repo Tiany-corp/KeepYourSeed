@@ -594,7 +594,7 @@ export default function SettingsDrawer({ visible, onClose, session, onDataCleare
                         activeOpacity={0.8}
                     >
                         <Logo size={36} style={styles.footerLogo} variant="brand" />
-                        <Text style={styles.footerText}>KeepYourSeed v{APP_VERSION}</Text>
+                        <Text style={styles.footerText}>KeepYourSeeds v{APP_VERSION}</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                         onPress={() => setShowTermsModal(true)}

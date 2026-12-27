@@ -21,9 +21,11 @@ export default function TreeSelectionModal({
 
     const fadeAnim = React.useRef(new Animated.Value(0)).current;
     const slideAnim = React.useRef(new Animated.Value(SCREEN_HEIGHT)).current;
+    const isClosingRef = React.useRef(false);
 
     useEffect(() => {
         if (visible) {
+            isClosingRef.current = false;
             loadTrees();
             setStep(1);
             setSelectedTreeId(null);
@@ -46,7 +48,9 @@ export default function TreeSelectionModal({
         }
     }, [visible]);
 
-    const handleClose = () => {
+    const handleClose = (afterClose) => {
+        if (isClosingRef.current) return;
+        isClosingRef.current = true;
         Animated.parallel([
             Animated.timing(fadeAnim, {
                 toValue: 0,
@@ -60,6 +64,14 @@ export default function TreeSelectionModal({
             })
         ]).start(() => {
             onClose();
+            if (typeof afterClose === 'function') {
+                // Laisse UIKit finir le dismiss du Modal sur iOS avant d'ouvrir une alerte
+                if (Platform.OS === 'ios') {
+                    setTimeout(afterClose, 150);
+                } else {
+                    afterClose();
+                }
+            }
         });
     };
 
@@ -197,7 +209,7 @@ export default function TreeSelectionModal({
                         <View style={styles.roleSelectionContainer}>
                             <Text style={styles.subtitle}>Quel est la nature de cette pensée ?</Text>
 
-                            <TouchableOpacity style={styles.roleBtn} onPress={() => { onSelectTree(selectedTreeId, 'root'); handleClose(); }}>
+                            <TouchableOpacity style={styles.roleBtn} onPress={() => handleClose(() => onSelectTree(selectedTreeId, 'root'))}>
                                 <View style={[styles.roleIconBox, { backgroundColor: '#FDE68A' }]}>
                                     <Network size={24} color="#D97706" />
                                 </View>
@@ -207,7 +219,7 @@ export default function TreeSelectionModal({
                                 </View>
                             </TouchableOpacity>
 
-                            <TouchableOpacity style={styles.roleBtn} onPress={() => { onSelectTree(selectedTreeId, 'leaf'); handleClose(); }}>
+                            <TouchableOpacity style={styles.roleBtn} onPress={() => handleClose(() => onSelectTree(selectedTreeId, 'leaf'))}>
                                 <View style={[styles.roleIconBox, { backgroundColor: '#D1FAE5' }]}>
                                     <GitMerge size={24} color="#059669" />
                                 </View>
@@ -217,7 +229,7 @@ export default function TreeSelectionModal({
                                 </View>
                             </TouchableOpacity>
 
-                            <TouchableOpacity style={styles.roleBtn} onPress={() => { onSelectTree(selectedTreeId, 'fruit'); handleClose(); }}>
+                            <TouchableOpacity style={styles.roleBtn} onPress={() => handleClose(() => onSelectTree(selectedTreeId, 'fruit'))}>
                                 <View style={[styles.roleIconBox, { backgroundColor: '#FEE2E2' }]}>
                                     <Apple size={24} color="#DC2626" />
                                 </View>
@@ -231,7 +243,7 @@ export default function TreeSelectionModal({
                                 <Text style={styles.backBtnText}>Retour à la sélection de l'arbre</Text>
                             </TouchableOpacity>
 
-                            <TouchableOpacity style={styles.skipBtn} onPress={() => { onSelectTree(selectedTreeId, 'leaf'); handleClose(); }}>
+                            <TouchableOpacity style={styles.skipBtn} onPress={() => handleClose(() => onSelectTree(selectedTreeId, 'leaf'))}>
                                 <Text style={styles.skipBtnText}>Passer (Par défaut : Feuille)</Text>
                             </TouchableOpacity>
                         </View>

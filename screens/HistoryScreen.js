@@ -627,7 +627,7 @@ export default function HistoryScreen() {
 
             <TreeSelectionModal
                 visible={treeModalVisible}
-                onClose={() => { setTreeModalVisible(false); setGraftingRecording(null); }}
+                onClose={() => setTreeModalVisible(false)}
                 onSelectTree={handleTreeSelected}
                 excludeId={graftingRecording?.id}
             />

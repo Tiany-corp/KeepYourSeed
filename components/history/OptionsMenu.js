@@ -1,5 +1,5 @@
 import React from 'react';
-import { Modal, StyleSheet, TouchableOpacity, View, Text, Animated, Dimensions, Pressable } from 'react-native';
+import { Modal, StyleSheet, TouchableOpacity, View, Text, Animated, Dimensions, Pressable, Platform } from 'react-native';
 import { Edit2, Trash2, Pin, X, Share2, Sprout, GitGraph, GitPullRequestArrow, BeanOff, Bean } from 'lucide-react-native';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
@@ -20,6 +20,17 @@ const OptionsMenu = ({ isVisible, onClose, position, onEdit, onDelete, onPin, on
     }, [isVisible]);
 
     if (!isVisible || !position) return null;
+
+    // Ferme d'abord le Modal avant d'en ouvrir un autre (évite le gel UIKit sur iOS)
+    const runAfterClose = (action) => {
+        onClose();
+        if (!action) return;
+        if (Platform.OS === 'ios') {
+            setTimeout(action, 150);
+        } else {
+            action();
+        }
+    };
 
     // Positionnement à gauche du bouton
     const menuWidth = 180;
@@ -45,50 +56,50 @@ const OptionsMenu = ({ isVisible, onClose, position, onEdit, onDelete, onPin, on
                         { top, left, opacity: fadeAnim, transform: [{ scale: fadeAnim }] }
                     ]}
                 >
-                    <TouchableOpacity style={styles.menuItem} onPress={() => { onPin(); onClose(); }}>
+                    <TouchableOpacity style={styles.menuItem} onPress={() => runAfterClose(onPin)}>
                         <Pin size={18} color="#78350F" />
                         <Text style={styles.menuText}>Épingler</Text>
                     </TouchableOpacity>
 
                     {isRoot ? (
-                        <TouchableOpacity style={styles.menuItem} onPress={() => { onToggleRoot(); onClose(); }}>
+                        <TouchableOpacity style={styles.menuItem} onPress={() => runAfterClose(onToggleRoot)}>
                             <BeanOff size={18} color="#B91C1C" />
                             <Text style={[styles.menuText]}>Déterrer</Text>
                         </TouchableOpacity>
                     ) : (
-                        <TouchableOpacity style={styles.menuItem} onPress={() => { onToggleRoot(); onClose(); }}>
+                        <TouchableOpacity style={styles.menuItem} onPress={() => runAfterClose(onToggleRoot)}>
                             <Bean size={18} color="#78350F" />
                             <Text style={styles.menuText}>Planter</Text>
                         </TouchableOpacity>
                     )}
 
                     {isGrafted ? (
-                        <TouchableOpacity style={styles.menuItem} onPress={() => { onUngraft(); onClose(); }}>
+                        <TouchableOpacity style={styles.menuItem} onPress={() => runAfterClose(onUngraft)}>
                             <GitGraph size={18} color="#B91C1C" />
                             <Text style={styles.menuText}>Détacher</Text>
                         </TouchableOpacity>
                     ) : (
-                        <TouchableOpacity style={styles.menuItem} onPress={() => { onGraft(); onClose(); }}>
+                        <TouchableOpacity style={styles.menuItem} onPress={() => runAfterClose(onGraft)}>
                             <GitPullRequestArrow size={18} color="#78350F" />
                             <Text style={styles.menuText}>Ramifier à...</Text>
                         </TouchableOpacity>
                     )}
 
-                    <TouchableOpacity style={styles.menuItem} onPress={() => { onEdit(); onClose(); }}>
+                    <TouchableOpacity style={styles.menuItem} onPress={() => runAfterClose(onEdit)}>
                         <Edit2 size={18} color="#78350F" />
                         <Text style={styles.menuText}>Modifier</Text>
                     </TouchableOpacity>
 
 
 
-                    <TouchableOpacity style={styles.menuItem} onPress={() => { onShare(); onClose(); }}>
+                    <TouchableOpacity style={styles.menuItem} onPress={() => runAfterClose(onShare)}>
                         <Share2 size={18} color="#78350F" />
                         <Text style={styles.menuText}>Partager</Text>
                     </TouchableOpacity>
 
                     <View style={styles.separator} />
 
-                    <TouchableOpacity style={[styles.menuItem, styles.deleteItem]} onPress={() => { onDelete(); onClose(); }}>
+                    <TouchableOpacity style={[styles.menuItem, styles.deleteItem]} onPress={() => runAfterClose(onDelete)}>
                         <Trash2 size={18} color="#B91C1C" />
                         <Text style={[styles.menuText, styles.deleteText]}>Supprimer</Text>
                     </TouchableOpacity>
