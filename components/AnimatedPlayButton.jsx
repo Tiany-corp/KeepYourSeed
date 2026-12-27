@@ -4,24 +4,23 @@ import { Play, Pause } from 'lucide-react-native';
 import Animated, {
     useSharedValue,
     useAnimatedStyle,
-    withSpring,
-    interpolate
+    withTiming,
+    interpolate,
+    Extrapolation
 } from 'react-native-reanimated';
 
 /**
- * Composant de bouton de lecture avec transition organique (Spring Morph).
- * Les icônes Play et Pause se superposent et on anime leur opacité et échelle
- * en temps réel pour une impression d'instantanéité.
+ * Composant de bouton de lecture avec transition fluide par fondu (sans scale
+ * pour éviter le flou de rastérisation SVG sur iOS).
+ * Les icônes Play et Pause se superposent et on anime uniquement leur opacité.
  */
 export default function AnimatedPlayButton({ isPlaying, size = 18, color = "#FFFFFF", fill = "none", strokeWidth = 1.5, style }) {
     // 0 = Play visible, 1 = Pause visible
     const progress = useSharedValue(isPlaying ? 1 : 0);
 
     useEffect(() => {
-        progress.value = withSpring(isPlaying ? 1 : 0, {
-            damping: 15,
-            stiffness: 150,
-            mass: 0.5
+        progress.value = withTiming(isPlaying ? 1 : 0, {
+            duration: 150,
         });
     }, [isPlaying]);
 
@@ -29,10 +28,7 @@ export default function AnimatedPlayButton({ isPlaying, size = 18, color = "#FFF
     const playStyle = useAnimatedStyle(() => {
         return {
             position: 'absolute',
-            opacity: interpolate(progress.value, [0, 0.5, 1], [1, 0, 0]),
-            transform: [
-                { scale: interpolate(progress.value, [0, 1], [1, 0.5]) }
-            ]
+            opacity: interpolate(progress.value, [0, 0.5, 1], [1, 0, 0], Extrapolation.CLAMP),
         };
     });
 
@@ -40,10 +36,7 @@ export default function AnimatedPlayButton({ isPlaying, size = 18, color = "#FFF
     const pauseStyle = useAnimatedStyle(() => {
         return {
             position: 'absolute',
-            opacity: interpolate(progress.value, [0, 0.5, 1], [0, 0, 1]),
-            transform: [
-                { scale: interpolate(progress.value, [0, 1], [0.5, 1]) }
-            ]
+            opacity: interpolate(progress.value, [0, 0.5, 1], [0, 0, 1], Extrapolation.CLAMP),
         };
     });
 
