@@ -99,8 +99,8 @@ export default function LoginScreen({ onSwitchToSignUp, onGoBack }) {
                                 <ActivityIndicator color="#292524" />
                             ) : (
                                 <View style={styles.googleButtonContent}>
-                                    <GoogleLogo size={20} style={styles.googleIcon} />
-                                    <Text style={styles.googleButtonText}>Continuer avec Google</Text>
+                                    <GoogleLogo size={19} style={styles.googleIcon} />
+                                    <Text style={styles.googleButtonText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>Continuer avec Google</Text>
                                 </View>
                             )}
                         </TouchableOpacity>
@@ -282,8 +282,8 @@ const styles = StyleSheet.create({
         fontSize: 14,
     },
     googleButton: {
-        paddingVertical: 10,
-        paddingHorizontal: 16,
+        height: 44,
+        paddingHorizontal: 14,
         borderRadius: 8,
         alignItems: 'center',
         justifyContent: 'center',
@@ -299,9 +299,10 @@ const styles = StyleSheet.create({
     googleButtonContent: {
         flexDirection: 'row',
         alignItems: 'center',
+        justifyContent: 'center',
     },
     googleIcon: {
-        marginRight: 10,
+        marginRight: 8,
     },
     googleButtonText: {
         color: '#292524',
