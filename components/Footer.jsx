@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, View, Text } from 'react-native';
 import { Flame } from 'lucide-react-native';
+import { APP_VERSION } from '../utils/appInfo';
 
 export default function Footer({ session, isRecording, streakCount = 0 }) {
     if (isRecording) {
@@ -16,11 +17,10 @@ export default function Footer({ session, isRecording, streakCount = 0 }) {
                 </View>
                 <Text style={styles.footerText}>Continue comme ça !</Text>
             </View>
-            {session?.user ? (
-                <Text style={styles.footerEmail}>{session.user.email} <Text style={{ fontSize: 10, opacity: 0.5 }}>(V1.0.2)</Text></Text>
-            ) : (
-                <Text style={styles.footerEmail}>Non connecté <Text style={{ fontSize: 10, opacity: 0.5 }}>(V1.0.2)</Text></Text>
-            )}
+            <Text style={styles.footerEmail}>
+                {session?.user ? session.user.email : 'Non connecté'}{' '}
+                <Text style={{ fontSize: 10, opacity: 0.5 }}>(V{APP_VERSION})</Text>
+            </Text>
         </View>
     );
 }

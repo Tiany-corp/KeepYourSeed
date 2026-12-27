@@ -12,6 +12,7 @@ import Logo from './Logo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { usePushNotifications } from '../hooks/usePushNotifications';
 import TimeWheelPickerModal from './TimeWheelPickerModal';
+import { APP_VERSION } from '../utils/appInfo';
 import AccountBenefitsModal from './AccountBenefitsModal';
 import TermsScreen from '../screens/TermsScreen';
 
@@ -593,7 +594,7 @@ export default function SettingsDrawer({ visible, onClose, session, onDataCleare
                         activeOpacity={0.8}
                     >
                         <Logo size={36} style={styles.footerLogo} variant="brand" />
-                        <Text style={styles.footerText}>KeepYourSeed v1.0.0</Text>
+                        <Text style={styles.footerText}>KeepYourSeed v{APP_VERSION}</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                         onPress={() => setShowTermsModal(true)}

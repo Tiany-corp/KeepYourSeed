@@ -15,6 +15,7 @@ let _isSyncing = false;
  */
 let _lastSyncTime = 0;
 const SYNC_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes
+const ERROR_RETRY_COOLDOWN_MS = 15 * 1000; // 15 secondes si des notes sont en erreur/attente
 
 /**
  * Synchronisation complète : Push (Local -> Cloud) + Pull (Cloud -> Local)
@@ -42,11 +43,22 @@ export const syncAll = async (userId, isManual = false) => {
             return { success: false, pushed: 0, pulled: 0, status: 'already-syncing' };
         }
 
-        // Cooldown : si le dernier sync date de moins de 5 min, on skip (sauf manual)
-        const now = Date.now();
-        if (!isManual && (now - _lastSyncTime) < SYNC_COOLDOWN_MS) {
-            console.log(`syncAll ignoré : cooldown actif (${Math.round((SYNC_COOLDOWN_MS - (now - _lastSyncTime)) / 1000)}s restantes)`);
-            return { success: false, pushed: 0, pulled: 0, status: 'cooldown' };
+        // Cooldown : 5 min par défaut, réduit à 15 s si des notes actives sont en erreur/attente
+        const elapsed = Date.now() - _lastSyncTime;
+        if (!isManual && elapsed < SYNC_COOLDOWN_MS) {
+            const localRecordings = await getRecordings();
+            const hasPendingOrError = localRecordings.some(r =>
+                !r.deletedAt && (
+                    r.status === 'error' ||
+                    r.status === 'pending' ||
+                    r.status === 'pending_update'
+                )
+            );
+            if (!hasPendingOrError || elapsed < ERROR_RETRY_COOLDOWN_MS) {
+                console.log(`syncAll ignoré : cooldown actif (${Math.round((SYNC_COOLDOWN_MS - elapsed) / 1000)}s restantes)`);
+                return { success: false, pushed: 0, pulled: 0, status: 'cooldown' };
+            }
+            console.log('syncAll : notes en attente ou en erreur détectées, cooldown contourné');
         }
 
         _isSyncing = true;

@@ -18,6 +18,7 @@ import {
     RefreshCw,
 } from 'lucide-react-native';
 import Logo from '../components/Logo';
+import { APP_VERSION, TERMS_UPDATED_AT } from '../utils/appInfo';
 
 const CONTACT_EMAIL = 'keepyourseeds@outlook.fr';
 const PRIVACY_POLICY_URL = 'https://lace-collard-11d.notion.site/Politique-de-confidentialit-4098d8779745809d97c6ecc225a254e2';
@@ -187,7 +188,6 @@ export default function TermsScreen({ onBack }) {
                 <View style={styles.introSection}>
                     <Logo size={60} style={styles.logo} variant="brand" />
                     <Text style={styles.appName}>Keep Your Seeds</Text>
-                    <Text style={styles.version}>Version 1.0.0 • Mise à jour : 23 décembre 2026</Text>
                 </View>
 
                 <Text style={styles.partHeading}>1. Politique de Confidentialité</Text>
@@ -213,10 +213,15 @@ export default function TermsScreen({ onBack }) {
                         <Text onPress={handleOpenOnlinePolicy} style={styles.footerLink}>
                             Consulter la version en ligne
                         </Text>
+
+
                     </Text>
                     <TouchableOpacity style={styles.acceptButton} onPress={onBack}>
                         <Text style={styles.acceptButtonText}>J'ai compris</Text>
                     </TouchableOpacity>
+
+                    <Text style={styles.version}>{'\n'}Version {APP_VERSION} • Mise à jour : {TERMS_UPDATED_AT}</Text>
+
                 </View>
             </ScrollView>
         </SafeScreen>
